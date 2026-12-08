@@ -4,6 +4,13 @@ import { Armchair, CheckCircle2, Luggage, Plug, Wifi } from 'lucide-react';
 import { Layout } from '../components/layout/Layout';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../components/ui/select';
 import { MEDIA } from '../assets/media';
 import { BUS_DEPARTURES } from '../data/mockData';
 import { useAppState } from '../context/AppStateContext';
@@ -141,16 +148,19 @@ export function BusTravelPage() {
                 <label htmlFor="bus-pax" className="field-label">
                   Passengers
                 </label>
-                <select
-                  id="bus-pax"
-                  className="input-control tabular-nums"
-                  value={pax}
-                  onChange={(e) => setPax(e.target.value)}
-                >
-                  <option value="1">1 pax</option>
-                  <option value="2">2 pax</option>
-                  <option value="3">3 pax</option>
-                </select>
+                <Select value={pax} onValueChange={setPax}>
+                  <SelectTrigger
+                    id="bus-pax"
+                    className="input-control tabular-nums"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="1">1 pax</SelectItem>
+                    <SelectItem value="2">2 pax</SelectItem>
+                    <SelectItem value="3">3 pax</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
               <Button type="submit" variant="primary" size="md">
                 Find

@@ -13,56 +13,60 @@ export function Footer() {
               <span className="site-footer__logo-mark" aria-hidden="true">
                 <Car size={18} strokeWidth={2} />
               </span>
-              <span className="site-footer__logo-text">BlueRoute</span>
+              <span className="site-footer__logo-text">Routemate</span>
             </Link>
             <p className="site-footer__tagline">
-              Safe, affordable carpooling and intercity bus travel across North America.
+              Connecting commuters, companies, and independent drivers for
+              smarter, organized daily transportation.
             </p>
           </div>
 
           <div className="site-footer__col">
-            <h3 className="site-footer__heading">Travel</h3>
-            <Link to="/find-a-ride" className="site-footer__link">
-              Find a carpool
+            <h3 className="site-footer__heading">Services</h3>
+            <Link to="/services" className="site-footer__link">
+              All services
             </Link>
-            <Link to="/bus" className="site-footer__link">
-              Express bus routes
+            <Link to="/corporate-transport" className="site-footer__link">
+              Corporate transport
             </Link>
-            <Link to="/publish-a-ride" className="site-footer__link">
-              Publish a ride
+            <Link to="/become-a-driver" className="site-footer__link">
+              Become a driver
+            </Link>
+            <Link to="/pricing" className="site-footer__link">
+              Subscriptions &amp; pricing
             </Link>
           </div>
 
           <div className="site-footer__col">
             <h3 className="site-footer__heading">Company</h3>
             <Link to="/about" className="site-footer__link">
-              About BlueRoute
+              About Routemate
+            </Link>
+            <Link to="/how-it-works" className="site-footer__link">
+              How it works
             </Link>
             <Link to="/help-and-safety" className="site-footer__link">
-              Trust &amp; safety
-            </Link>
-            <Link to="/account" className="site-footer__link">
-              Your account
+              Safety &amp; trust
             </Link>
           </div>
 
           <div className="site-footer__col">
             <h3 className="site-footer__heading">Support</h3>
-            <Link to="/help-and-safety" className="site-footer__link">
-              Help center &amp; FAQ
+            <Link to="/faq" className="site-footer__link">
+              FAQ
             </Link>
-            <Link to="/help-and-safety" className="site-footer__link">
-              24/7 emergency line
+            <Link to="/contact" className="site-footer__link">
+              Contact us
             </Link>
-            <Link to="/log-in" className="site-footer__link">
-              Log in / Sign up
+            <Link to="/find-a-ride" className="site-footer__link">
+              Find routes
             </Link>
           </div>
         </div>
 
         <div className="site-footer__bottom">
-          <p>© 2026 BlueRoute Mobility Inc. All rights reserved.</p>
-          <p>Verified ID · Protected Payments · 24/7 Support</p>
+          <p>© 2026 Routemate Mobility Inc. All rights reserved.</p>
+          <p>Safety-First Marketplace · Flexible Plans · Community Support</p>
         </div>
       </div>
     </footer>

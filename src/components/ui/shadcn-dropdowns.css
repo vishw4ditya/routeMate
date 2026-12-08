@@ -1,0 +1,144 @@
+/* Scoped styles for shadcn/ui Select & DropdownMenu primitives */
+.shadcn-select-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.shadcn-select-trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.shadcn-select-trigger > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shadcn-select-chevron {
+  flex-shrink: 0;
+  opacity: 0.7;
+  transition: transform var(--duration-state, 150ms) var(--ease-state, ease-out);
+}
+
+.shadcn-select-trigger[data-state='open'] .shadcn-select-chevron {
+  transform: rotate(180deg);
+}
+
+.shadcn-select-content,
+.shadcn-dropdown-content {
+  z-index: 60;
+  overflow: hidden;
+  border-radius: var(--radius-md, 12px);
+  border: 1px solid var(--color-surface-variant, #dee2f2);
+  background-color: var(--color-surface, #ffffff);
+  color: var(--color-on-surface, #0c1d2d);
+  box-shadow: var(--shadow-lg, 0 12px 32px rgba(10, 37, 64, 0.1));
+  padding: 4px;
+  transform-origin: var(--radix-select-content-transform-origin, var(--radix-dropdown-menu-content-transform-origin, top center));
+}
+
+.shadcn-select-content {
+  min-width: var(--radix-select-trigger-width);
+  max-height: var(--radix-select-content-available-height);
+}
+
+.shadcn-dropdown-content {
+  min-width: 212px;
+}
+
+.shadcn-select-content[data-state='open'],
+.shadcn-dropdown-content[data-state='open'] {
+  animation: shadcn-popover-in 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.shadcn-select-viewport {
+  padding: 2px;
+}
+
+.shadcn-select-item,
+.shadcn-dropdown-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  cursor: pointer;
+  user-select: none;
+  border-radius: var(--radius-sm, 6px);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-on-surface, #0c1d2d);
+  outline: none;
+  text-decoration: none;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.shadcn-select-item {
+  padding: 8px 12px 8px 30px;
+}
+
+.shadcn-dropdown-item {
+  gap: 10px;
+  padding: 9px 12px;
+}
+
+.shadcn-select-item[data-highlighted],
+.shadcn-dropdown-item[data-highlighted] {
+  background-color: var(--color-surface-container-low, #f3f7fd);
+  color: var(--color-secondary, #0a2540);
+}
+
+.shadcn-select-item[data-state='checked'] {
+  font-weight: 600;
+  color: var(--color-primary, #004cac);
+}
+
+.shadcn-select-item[data-disabled],
+.shadcn-dropdown-item[data-disabled] {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.shadcn-select-indicator {
+  position: absolute;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--color-primary, #004cac);
+}
+
+.shadcn-select-label,
+.shadcn-dropdown-label {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-on-surface-variant, #424753);
+}
+
+.shadcn-select-separator,
+.shadcn-dropdown-separator {
+  height: 1px;
+  margin: 4px -4px;
+  background-color: var(--color-surface-variant, #dee2f2);
+}
+
+@keyframes shadcn-popover-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

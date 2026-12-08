@@ -3,6 +3,13 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2 } from 'lucide-react';
 import { Layout } from '../components/layout/Layout';
 import { Button } from '../components/ui/Button';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../components/ui/select';
 import { useAppState } from '../context/AppStateContext';
 import './PublishRidePage.css';
 
@@ -230,17 +237,20 @@ export function PublishRidePage() {
                   <label htmlFor="pub-seats" className="field-label">
                     Available seats
                   </label>
-                  <select
-                    id="pub-seats"
-                    className="input-control tabular-nums"
-                    value={seats}
-                    onChange={(e) => setSeats(e.target.value)}
-                  >
-                    <option value="1">1 passenger</option>
-                    <option value="2">2 passengers</option>
-                    <option value="3">3 passengers (recommended)</option>
-                    <option value="4">4 passengers</option>
-                  </select>
+                  <Select value={seats} onValueChange={setSeats}>
+                    <SelectTrigger
+                      id="pub-seats"
+                      className="input-control tabular-nums"
+                    >
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="1">1 passenger</SelectItem>
+                      <SelectItem value="2">2 passengers</SelectItem>
+                      <SelectItem value="3">3 passengers (recommended)</SelectItem>
+                      <SelectItem value="4">4 passengers</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
 
                 <div className="field-group">

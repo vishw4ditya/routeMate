@@ -15,6 +15,13 @@ import {
 import { Layout } from '../components/layout/Layout';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../components/ui/select';
 import { CARPOOL_RIDES } from '../data/mockData';
 import { useAppState } from '../context/AppStateContext';
 import './RideDetailsPage.css';
@@ -190,7 +197,7 @@ export function RideDetailsPage() {
                   arrival.
                 </p>
                 <Link to="/help-and-safety" className="safety-inline-link">
-                  Read BlueRoute safety reminders
+                  Read Routemate safety reminders
                 </Link>
               </div>
             </section>
@@ -212,24 +219,30 @@ export function RideDetailsPage() {
               <label htmlFor="seat-count" className="field-label">
                 Select seats
               </label>
-              <select
-                id="seat-count"
-                className="input-control tabular-nums"
-                value={seats}
-                onChange={(e) => {
-                  setSeats(Number(e.target.value));
+              <Select
+                value={String(seats)}
+                onValueChange={(val) => {
+                  setSeats(Number(val));
                   setBooked(false);
                 }}
               >
-                {Array.from({ length: ride.seatsLeft }, (_, i) => i + 1).map(
-                  (count) => (
-                    <option key={count} value={count}>
-                      {count} {count === 1 ? 'seat' : 'seats'} ($
-                      {count * ride.price})
-                    </option>
-                  )
-                )}
-              </select>
+                <SelectTrigger
+                  id="seat-count"
+                  className="input-control tabular-nums"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {Array.from({ length: ride.seatsLeft }, (_, i) => i + 1).map(
+                    (count) => (
+                      <SelectItem key={count} value={String(count)}>
+                        {count} {count === 1 ? 'seat' : 'seats'} ($
+                        {count * ride.price})
+                      </SelectItem>
+                    )
+                  )}
+                </SelectContent>
+              </Select>
             </div>
 
             <div className="booking-breakdown">

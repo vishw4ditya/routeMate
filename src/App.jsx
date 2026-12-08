@@ -14,6 +14,13 @@ import { PublishRidePage } from './pages/PublishRidePage';
 import { BusTravelPage } from './pages/BusTravelPage';
 import { AboutPage } from './pages/AboutPage';
 import { HelpSafetyPage } from './pages/HelpSafetyPage';
+import { ServicesPage } from './pages/ServicesPage';
+import { CorporateTransportPage } from './pages/CorporateTransportPage';
+import { BecomeDriverPage } from './pages/BecomeDriverPage';
+import { HowItWorksPage } from './pages/HowItWorksPage';
+import { PricingPage } from './pages/PricingPage';
+import { ContactPage } from './pages/ContactPage';
+import { FaqPage } from './pages/FaqPage';
 import { LogInPage } from './pages/LogInPage';
 import { SignUpPage } from './pages/SignUpPage';
 import { UserAccountPage } from './pages/UserAccountPage';
@@ -39,6 +46,14 @@ export function App() {
           <Route path="/publish-a-ride" element={<PublishRidePage />} />
           <Route path="/bus" element={<BusTravelPage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/corporate-transport" element={<CorporateTransportPage />} />
+          <Route path="/become-a-driver" element={<BecomeDriverPage />} />
+          <Route path="/how-it-works" element={<HowItWorksPage />} />
+          <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/faq" element={<FaqPage />} />
+          <Route path="/safety" element={<HelpSafetyPage />} />
           <Route path="/help-and-safety" element={<HelpSafetyPage />} />
           <Route path="/log-in" element={<LogInPage />} />
           <Route path="/sign-up" element={<SignUpPage />} />

@@ -3,6 +3,13 @@ import { useSearchParams } from 'react-router-dom';
 import { BadgeCheck, Search, SearchX } from 'lucide-react';
 import { Layout } from '../components/layout/Layout';
 import { Button } from '../components/ui/Button';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../components/ui/select';
 import { CARPOOL_RIDES } from '../data/mockData';
 import './FindARidePage.css';
 
@@ -164,16 +171,19 @@ export function FindARidePage() {
               <label htmlFor="filter-seats" className="field-label">
                 Passengers
               </label>
-              <select
-                id="filter-seats"
-                className="input-control tabular-nums"
-                value={seatsInput}
-                onChange={(e) => setSeatsInput(e.target.value)}
-              >
-                <option value="1">1 seat</option>
-                <option value="2">2 seats</option>
-                <option value="3">3 seats</option>
-              </select>
+              <Select value={seatsInput} onValueChange={setSeatsInput}>
+                <SelectTrigger
+                  id="filter-seats"
+                  className="input-control tabular-nums"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="1">1 seat</SelectItem>
+                  <SelectItem value="2">2 seats</SelectItem>
+                  <SelectItem value="3">3 seats</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
 
             <div>
@@ -311,16 +321,16 @@ export function FindARidePage() {
               <label htmlFor="sort-select" className="sort-label">
                 Sort by:
               </label>
-              <select
-                id="sort-select"
-                className="sort-select"
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-              >
-                <option value="earliest">Earliest departure</option>
-                <option value="lowest">Lowest price</option>
-                <option value="rating">Highest driver rating</option>
-              </select>
+              <Select value={sortBy} onValueChange={setSortBy}>
+                <SelectTrigger id="sort-select" className="sort-select">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent align="end">
+                  <SelectItem value="earliest">Earliest departure</SelectItem>
+                  <SelectItem value="lowest">Lowest price</SelectItem>
+                  <SelectItem value="rating">Highest driver rating</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
           </div>
 

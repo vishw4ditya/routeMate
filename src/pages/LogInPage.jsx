@@ -10,8 +10,8 @@ export function LogInPage() {
   const { signInDemo } = useAppState();
 
   const [view, setView] = useState('login'); // 'login' | 'recovery'
-  const [email, setEmail] = useState('elena.martinez@blueroute.demo');
-  const [password, setPassword] = useState('blueroute2026');
+  const [email, setEmail] = useState('elena.martinez@routemate.demo');
+  const [password, setPassword] = useState('routemate2026');
   const [showPassword, setShowPassword] = useState(false);
   const [emailError, setEmailError] = useState('');
   const [passwordError, setPasswordError] = useState('');
@@ -65,7 +65,7 @@ export function LogInPage() {
           <span className="auth-brand__mark" aria-hidden="true">
             <Car size={20} strokeWidth={2} />
           </span>
-          <span className="auth-brand__text">BlueRoute</span>
+          <span className="auth-brand__text">Routemate</span>
         </Link>
         <Link to="/" className="auth-back-link">
           Back to home
@@ -205,7 +205,7 @@ export function LogInPage() {
             </form>
 
             <p className="auth-switch-text">
-              New to BlueRoute?{' '}
+              New to Routemate?{' '}
               <Link to="/sign-up" className="auth-switch-link">
                 Create an account
               </Link>
@@ -272,7 +272,7 @@ export function LogInPage() {
       </main>
 
       <footer className="auth-footer">
-        <p>© 2026 BlueRoute Mobility Inc.</p>
+        <p>© 2026 Routemate Mobility Inc.</p>
       </footer>
     </div>
   );

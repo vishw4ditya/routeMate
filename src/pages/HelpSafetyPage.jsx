@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronDown, ChevronUp, Search, Siren } from 'lucide-react';
+import { BadgeCheck, ChevronDown, ChevronUp, FileCheck2, Search, ShieldCheck, Siren } from 'lucide-react';
 import { Layout } from '../components/layout/Layout';
 import { Button } from '../components/ui/Button';
 import { FAQ_ITEMS } from '../data/mockData';
 import './HelpSafetyPage.css';
+import './RoutematePages.css';
 
 export function HelpSafetyPage() {
   const [query, setQuery] = useState('');
@@ -51,6 +52,42 @@ export function HelpSafetyPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
+          </div>
+        </section>
+
+        {/* Safety & Verification Pillars */}
+        <section style={{ marginBottom: '36px' }} aria-label="Safety and verification standards">
+          <div className="rm-grid-3">
+            <article className="card rm-card">
+              <span className="rm-icon-box" aria-hidden="true">
+                <BadgeCheck size={20} />
+              </span>
+              <h2 className="rm-card__title">Driver &amp; Licence Checks</h2>
+              <p className="rm-card__desc">
+                Onboarding verification framework covering identity proof and
+                valid driving licences before drivers accept trip requests.
+              </p>
+            </article>
+            <article className="card rm-card">
+              <span className="rm-icon-box" aria-hidden="true">
+                <FileCheck2 size={20} />
+              </span>
+              <h2 className="rm-card__title">Vehicle &amp; Expiry Monitoring</h2>
+              <p className="rm-card__desc">
+                Registration, insurance, fitness, and permit checks, paired with
+                a planned automated document expiry monitoring concept.
+              </p>
+            </article>
+            <article className="card rm-card">
+              <span className="rm-icon-box" aria-hidden="true">
+                <ShieldCheck size={20} />
+              </span>
+              <h2 className="rm-card__title">School Handover Safety Concept</h2>
+              <p className="rm-card__desc">
+                Proposed school van features include parent boarding and
+                drop-off updates and an authorized child handover protocol.
+              </p>
+            </article>
           </div>
         </section>
 
@@ -140,7 +177,7 @@ export function HelpSafetyPage() {
                   className="field-hint"
                   style={{ color: 'var(--color-success)', fontWeight: 600 }}
                 >
-                  Support request #BR-4092 opened (simulated). A specialist will
+                  Support request #RM-4092 opened (simulated). A specialist will
                   message you shortly.
                 </p>
               )}

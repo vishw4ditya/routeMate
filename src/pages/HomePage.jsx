@@ -17,18 +17,31 @@ import { Header } from '../components/layout/Header';
 import { Footer } from '../components/layout/Footer';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../components/ui/select';
 import { MEDIA } from '../assets/media';
 import { FEATURED_HOME_RIDES, POPULAR_CORRIDORS } from '../data/mockData';
+import {
+  CATEGORIZED_FAQS,
+  ILLUSTRATIVE_STATS,
+  ROUTEMATE_SERVICES,
+} from '../data/routemateData';
 import './HomePage.css';
+import './RoutematePages.css';
 
 export function HomePage() {
   const navigate = useNavigate();
   const [from, setFrom] = useState('San Francisco, CA');
   const [to, setTo] = useState('Los Angeles, CA');
-  const [returnTrip, setReturnTrip] = useState(true);
   const [travelDate, setTravelDate] = useState('2026-12-14');
-  const [returnDate, setReturnDate] = useState('2026-12-18');
+  const [travelTime, setTravelTime] = useState('08:30');
   const [seats, setSeats] = useState('2');
+  const [openFaq, setOpenFaq] = useState('ind-1');
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -36,11 +49,9 @@ export function HomePage() {
       from: from.trim() || 'San Francisco, CA',
       to: to.trim() || 'Los Angeles, CA',
       date: travelDate,
+      time: travelTime,
       seats,
     });
-    if (returnTrip && returnDate) {
-      params.set('returnDate', returnDate);
-    }
     navigate(`/find-a-ride?${params.toString()}`);
   };
 
@@ -59,9 +70,25 @@ export function HomePage() {
 
         <div className="container home-hero__headline-wrap">
           <h1 className="home-hero__title">
-            Ride smarter.{' '}
-            <span className="home-hero__title-accent">Save together.</span>
+            Your Daily Commute,{' '}
+            <span className="home-hero__title-accent">Made Smarter.</span>
           </h1>
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'center',
+              gap: '12px',
+              marginTop: '20px',
+            }}
+          >
+            <Button to="/services" variant="primary" size="lg">
+              Explore Our Services
+            </Button>
+            <Button to="/become-a-driver" variant="secondary" size="lg">
+              Become a Driver
+            </Button>
+          </div>
         </div>
 
         {/* Floating Search Panel */}
@@ -70,7 +97,7 @@ export function HomePage() {
             <div className="hero-search-grid">
               <div className="field-group">
                 <label htmlFor="home-from" className="field-label">
-                  Departure
+                  Pickup Location
                 </label>
                 <div className="input-with-icon">
                   <span className="input-icon-left" aria-hidden="true">
@@ -80,7 +107,7 @@ export function HomePage() {
                     id="home-from"
                     type="text"
                     className="input-control"
-                    placeholder="City, airport, or station"
+                    placeholder="Neighborhood, office, or hub"
                     value={from}
                     onChange={(e) => setFrom(e.target.value)}
                     required
@@ -89,20 +116,9 @@ export function HomePage() {
               </div>
 
               <div className="field-group">
-                <div className="hero-search__label-row">
-                  <label htmlFor="home-to" className="field-label">
-                    Destination
-                  </label>
-                  <label className="hero-search__return-toggle">
-                    <input
-                      type="checkbox"
-                      className="checkbox-input"
-                      checked={returnTrip}
-                      onChange={(e) => setReturnTrip(e.target.checked)}
-                    />
-                    <span>Return trip</span>
-                  </label>
-                </div>
+                <label htmlFor="home-to" className="field-label">
+                  Drop Location
+                </label>
                 <div className="input-with-icon">
                   <span className="input-icon-left" aria-hidden="true">
                     <MapPin size={17} />
@@ -111,7 +127,7 @@ export function HomePage() {
                     id="home-to"
                     type="text"
                     className="input-control"
-                    placeholder="City, airport, or station"
+                    placeholder="Office park, school, or city"
                     value={to}
                     onChange={(e) => setTo(e.target.value)}
                     required
@@ -121,7 +137,7 @@ export function HomePage() {
 
               <div className="field-group">
                 <label htmlFor="home-date" className="field-label">
-                  Travel date
+                  Travel Date
                 </label>
                 <input
                   id="home-date"
@@ -133,39 +149,49 @@ export function HomePage() {
               </div>
 
               <div className="field-group">
-                <label htmlFor="home-return" className="field-label">
-                  Return date
+                <label htmlFor="home-time" className="field-label">
+                  Travel Time
                 </label>
-                <input
-                  id="home-return"
-                  type="date"
-                  className="input-control tabular-nums"
-                  value={returnDate}
-                  onChange={(e) => setReturnDate(e.target.value)}
-                  disabled={!returnTrip}
-                />
+                <Select value={travelTime} onValueChange={setTravelTime}>
+                  <SelectTrigger
+                    id="home-time"
+                    className="input-control tabular-nums"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="07:30">07:30 AM</SelectItem>
+                    <SelectItem value="08:30">08:30 AM</SelectItem>
+                    <SelectItem value="09:30">09:30 AM</SelectItem>
+                    <SelectItem value="17:30">05:30 PM</SelectItem>
+                    <SelectItem value="18:30">06:30 PM</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
 
               <div className="hero-search__actions-cell">
                 <div className="field-group hero-search__seats-wrap">
                   <label htmlFor="home-seats" className="field-label">
-                    Passengers
+                    Seats
                   </label>
-                  <select
-                    id="home-seats"
-                    className="input-control tabular-nums"
-                    value={seats}
-                    onChange={(e) => setSeats(e.target.value)}
-                  >
-                    <option value="1">1 seat</option>
-                    <option value="2">2 seats</option>
-                    <option value="3">3 seats</option>
-                    <option value="4">4 seats</option>
-                  </select>
+                  <Select value={seats} onValueChange={setSeats}>
+                    <SelectTrigger
+                      id="home-seats"
+                      className="input-control tabular-nums"
+                    >
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="1">1 seat</SelectItem>
+                      <SelectItem value="2">2 seats</SelectItem>
+                      <SelectItem value="3">3 seats</SelectItem>
+                      <SelectItem value="4">4 seats</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
                 <Button type="submit" variant="primary" size="md">
                   <Search size={17} aria-hidden="true" />
-                  <span>Search</span>
+                  <span>Search Routes</span>
                 </Button>
               </div>
             </div>
@@ -252,7 +278,7 @@ export function HomePage() {
                 </h2>
                 <p className="section-subtitle">
                   Whether you are commuting between cities or heading out for
-                  the weekend, BlueRoute keeps fares fair and every seat
+                  the weekend, Routemate keeps fares fair and every seat
                   accountable.
                 </p>
                 <div className="benefits-actions">
@@ -416,7 +442,7 @@ export function HomePage() {
                   journey safe and transparent
                 </h2>
                 <p className="section-subtitle">
-                  All payments stay protected inside BlueRoute until your ride
+                  All payments stay protected inside Routemate until your ride
                   is completed. Share your live trip status with family and
                   reach our 24/7 safety team in one tap.
                 </p>
@@ -473,7 +499,7 @@ export function HomePage() {
 
               <blockquote className="card-ice testimonial-card">
                 <p className="testimonial-card__quote">
-                  “When my train was canceled, I booked a BlueRoute express bus
+                  “When my train was canceled, I booked a Routemate express bus
                   in thirty seconds. Clear pickup instructions and plenty of
                   legroom.”
                 </p>
@@ -481,6 +507,171 @@ export function HomePage() {
                   Maya S. · Bus &amp; carpool rider
                 </footer>
               </blockquote>
+            </div>
+          </div>
+        </section>
+
+        {/* Key Services Overview */}
+        <section className="section-band bg-ice">
+          <div className="container">
+            <div className="rm-section-header">
+              <h2 className="rm-section-title">Key Services Overview</h2>
+              <p className="rm-section-sub">
+                From individual office commutes to corporate fleets, school
+                vans, group routes, short-distance rides, and personal drivers.
+              </p>
+            </div>
+            <div className="rm-grid-3">
+              {ROUTEMATE_SERVICES.map((svc) => (
+                <article key={svc.id} className="card rm-card">
+                  <div className="rm-card__top">
+                    <h3 className="rm-card__title">{svc.title}</h3>
+                    <Badge variant="info" size="sm">
+                      {svc.badge}
+                    </Badge>
+                  </div>
+                  <p className="rm-card__desc">{svc.summary}</p>
+                  <div style={{ marginTop: 'auto', paddingTop: '8px' }}>
+                    <Button to={svc.ctaTo} variant="outline-blue" size="sm">
+                      {svc.ctaLabel}
+                    </Button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Benefits by Audience + Subscription & Illustrative Stats */}
+        <section className="section-band bg-white">
+          <div className="container">
+            <div className="rm-section-header">
+              <h2 className="rm-section-title">
+                Built for Commuters, Companies, and Drivers
+              </h2>
+              <p className="rm-section-sub">
+                Subscription-based regular commutes paired with transparent
+                route matching and seat sharing.
+              </p>
+            </div>
+            <div className="rm-grid-3" style={{ marginBottom: '40px' }}>
+              <article className="card-ice rm-card">
+                <h3 className="rm-card__title">For Individual Commuters</h3>
+                <p className="rm-card__desc">
+                  Choose daily, weekly, or monthly commute plans with shared
+                  seats or private vehicles and predictable pickup timings.
+                </p>
+              </article>
+              <article className="card-ice rm-card">
+                <h3 className="rm-card__title">For Companies</h3>
+                <p className="rm-card__desc">
+                  Organize shift-based employee pickup and drop-off routes with
+                  company-paid, shared, or employee-paid models.
+                </p>
+              </article>
+              <article className="card-ice rm-card">
+                <h3 className="rm-card__title">For Independent Drivers</h3>
+                <p className="rm-card__desc">
+                  Receive regular commute trip requests or offer available seats
+                  in your car or van along routes you already drive.
+                </p>
+              </article>
+            </div>
+
+            <div className="rm-grid-4">
+              {ILLUSTRATIVE_STATS.map((stat) => (
+                <div key={stat.value} className="card rm-stat-card">
+                  <span className="rm-stat-card__value">{stat.value}</span>
+                  <span className="rm-stat-card__label">{stat.label}</span>
+                </div>
+              ))}
+            </div>
+            <p className="field-hint" style={{ marginTop: '12px' }}>
+              Note: Figures shown above are illustrative examples only and do not
+              represent guaranteed earnings, savings, or operational metrics.
+            </p>
+          </div>
+        </section>
+
+        {/* FAQ Preview & Final CTA */}
+        <section className="section-band bg-ice">
+          <div className="container">
+            <div className="rm-section-header">
+              <h2 className="rm-section-title">Frequently Asked Questions</h2>
+              <p className="rm-section-sub">
+                Quick answers about Routemate commutes, corporate plans, and
+                driver onboarding.
+              </p>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '32px' }}>
+              {CATEGORIZED_FAQS.slice(0, 3).flatMap((cat) =>
+                cat.items.slice(0, 1).map((item) => {
+                  const isOpen = openFaq === item.id;
+                  return (
+                    <div key={item.id} className="card" style={{ padding: '18px 20px' }}>
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaq(isOpen ? '' : item.id)}
+                        aria-expanded={isOpen}
+                        style={{
+                          width: '100%',
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          background: 'transparent',
+                          border: 0,
+                          fontSize: '16px',
+                          fontWeight: 600,
+                          color: 'var(--color-secondary)',
+                          cursor: 'pointer',
+                          textAlign: 'left',
+                        }}
+                      >
+                        <span>{item.question}</span>
+                        <ChevronRight
+                          size={18}
+                          style={{
+                            transform: isOpen ? 'rotate(90deg)' : 'none',
+                            transition: 'transform 150ms ease',
+                          }}
+                        />
+                      </button>
+                      {isOpen && (
+                        <p className="rm-card__desc" style={{ marginTop: '10px' }}>
+                          {item.answer}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })
+              )}
+            </div>
+            <div
+              className="card"
+              style={{
+                padding: '28px',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '16px',
+              }}
+            >
+              <div>
+                <h2 className="rm-card__title">Ready to simplify your daily commute?</h2>
+                <p className="rm-card__desc">
+                  Explore our transportation services, request a corporate
+                  consultation, or register as an independent driver.
+                </p>
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+                <Button to="/services" variant="primary" size="lg">
+                  Explore Our Services
+                </Button>
+                <Button to="/contact" variant="secondary" size="lg">
+                  Contact Us
+                </Button>
+              </div>
             </div>
           </div>
         </section>

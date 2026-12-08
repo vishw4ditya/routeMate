@@ -301,7 +301,7 @@ export const POPULAR_CORRIDORS = [
 export const BUS_DEPARTURES = [
   {
     id: 'bus-1',
-    operator: 'BlueRoute Express',
+    operator: 'Routemate Express',
     seatsOpen: 18,
     departureTime: '07:45 AM',
     departureTerminal: 'Midtown West',
@@ -332,7 +332,7 @@ export const BUS_DEPARTURES = [
   },
   {
     id: 'bus-3',
-    operator: 'BlueRoute Express',
+    operator: 'Routemate Express',
     seatsOpen: 12,
     departureTime: '04:15 PM',
     departureTerminal: 'Midtown West',
@@ -351,7 +351,7 @@ export const BUS_DEPARTURES = [
 export const FAQ_ITEMS = [
   {
     id: 'verify',
-    question: 'How does BlueRoute verify drivers and passengers?',
+    question: 'How does Routemate verify drivers and passengers?',
     answer:
       'Every member verifies a government-issued photo ID and mobile phone number. Drivers also submit their valid driver’s license and vehicle registration before publishing a trip.',
   },
@@ -365,13 +365,13 @@ export const FAQ_ITEMS = [
     id: 'payouts',
     question: 'When are payments released to the driver?',
     answer:
-      'Your fare is held securely by BlueRoute and released to the driver 24 hours after the trip arrives, giving you time to report any issues.',
+      'Your fare is held securely by Routemate and released to the driver 24 hours after the trip arrives, giving you time to report any issues.',
   },
   {
     id: 'scams',
     question: 'How do I report suspicious behavior or a scam?',
     answer:
-      'Never pay or communicate outside BlueRoute. Use the Report button on any profile or trip, or message our 24/7 Trust & Safety team directly.',
+      'Never pay or communicate outside Routemate. Use the Report button on any profile or trip, or message our 24/7 Trust & Safety team directly.',
   },
 ];
 
@@ -399,7 +399,7 @@ export const INITIAL_ACCOUNT_DATA = {
       status: 'Completed',
       ref: 'Nov 28, 2026',
       route: 'New York → Boston (Bus)',
-      details: 'BlueRoute Express · $26.00 paid',
+      details: 'Routemate Express · $26.00 paid',
     },
   ],
   publishedRides: [
