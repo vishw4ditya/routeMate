@@ -30,13 +30,11 @@
 .home-hero__scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(7, 30, 54, 0.84) 0%,
-    rgba(7, 30, 54, 0.25) 42%,
-    rgba(7, 30, 54, 0.35) 66%,
-    rgba(7, 30, 54, 0.92) 100%
-  );
+  background: linear-gradient(to bottom,
+      rgba(7, 30, 54, 0.84) 0%,
+      rgba(7, 30, 54, 0.25) 42%,
+      rgba(7, 30, 54, 0.35) 66%,
+      rgba(7, 30, 54, 0.92) 100%);
   pointer-events: none;
 }
 
@@ -46,6 +44,33 @@
   text-align: center;
   padding-top: 20px;
   padding-bottom: 120px;
+}
+
+@media (max-width: 767px) {
+  .home-hero {
+    min-height: auto;
+  }
+
+  .home-hero__bg {
+    height: 340px;
+    object-position: center 45%;
+  }
+
+  .home-hero__scrim {
+    height: 340px;
+    background: linear-gradient(
+      to bottom,
+      rgba(7, 30, 54, 0.84) 0%,
+      rgba(7, 30, 54, 0.25) 45%,
+      rgba(7, 30, 54, 0.65) 78%,
+      var(--color-hero-navy) 100%
+    );
+  }
+
+  .home-hero__headline-wrap {
+    padding-top: 12px;
+    padding-bottom: 28px;
+  }
 }
 
 @media (min-width: 768px) {
