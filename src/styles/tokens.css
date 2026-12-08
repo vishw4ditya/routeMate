@@ -1,0 +1,94 @@
+/* BlueRoute Design System Tokens */
+:root {
+  /* Brand & Accent */
+  --color-accent-orange: #F59E0B;
+  --color-accent-orange-dark: #B45309;
+  --color-hero-navy: #071E36;
+  --color-hero-ocean: #0E4C92;
+
+  /* Semantic */
+  --color-success: #15803D;
+  --color-success-container: #DCFCE7;
+  --color-warning: #B45309;
+  --color-warning-container: #FEF3C7;
+
+  /* Light Palette */
+  --color-primary: #004CAC;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #1463D6;
+  --color-on-primary-container: #FFFFFF;
+  --color-secondary: #0A2540;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #D2E4FF;
+  --color-on-secondary-container: #0A2540;
+  --color-tertiary: #904D00;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #FFEDE3;
+  --color-on-tertiary-container: #6E3900;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #93000A;
+
+  --color-background: #FFFFFF;
+  --color-on-background: #0C1D2D;
+  --color-surface: #FFFFFF;
+  --color-surface-dim: #E4EFFF;
+  --color-surface-bright: #FFFFFF;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F3F7FD;
+  --color-surface-container: #EBF2FC;
+  --color-surface-container-high: #DAE9FF;
+  --color-surface-container-highest: #D3E4FB;
+  --color-on-surface: #0C1D2D;
+  --color-surface-variant: #DEE2F2;
+  --color-on-surface-variant: #424753;
+  --color-outline: #727785;
+  --color-outline-variant: #C2C6D6;
+
+  --color-inverse-surface: #0A2540;
+  --color-inverse-on-surface: #FFFFFF;
+  --color-inverse-primary: #AFC6FF;
+
+  /* Typography */
+  --font-display: "Radio Canada Big", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-headline: "Radio Canada Big", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Afacad Flux", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing (8px scale + 4px micro) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+
+  --container-max: 1200px;
+  --page-margin: 24px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-default: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Ambient Navy-Tinted Shadows */
+  --shadow-sm: 0 2px 8px rgba(10, 37, 64, 0.05);
+  --shadow-card: 0 6px 20px rgba(10, 37, 64, 0.08);
+  --shadow-lg: 0 12px 32px rgba(10, 37, 64, 0.10);
+  --shadow-hero-search: 0 20px 44px rgba(7, 30, 54, 0.22);
+
+  /* Motion */
+  --duration-state: 150ms;
+  --duration-enter: 240ms;
+  --ease-state: ease-out;
+  --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+}

@@ -1,0 +1,345 @@
+.ride-details-page {
+  padding-block: 32px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 24px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.ride-details-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .ride-details-grid {
+    grid-template-columns: 8fr 4fr;
+  }
+}
+
+.ride-details-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ride-details-card {
+  padding: 24px;
+}
+
+.ride-overview__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.ride-overview__title {
+  font-family: var(--font-headline);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.ride-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ride-timeline__stop {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.ride-timeline__time {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--color-secondary);
+  width: 96px;
+  flex-shrink: 0;
+}
+
+.ride-timeline__icon--origin {
+  color: var(--color-primary);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.ride-timeline__icon--dest {
+  color: var(--color-accent-orange-dark);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.ride-timeline__place {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.ride-timeline__guidance {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-on-surface-variant);
+}
+
+.ride-timeline__segment {
+  margin-left: 110px;
+  padding-left: 12px;
+  border-left: 2px dashed var(--color-outline-variant);
+  padding-block: 4px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-on-surface-variant);
+}
+
+@media (max-width: 480px) {
+  .ride-timeline__time {
+    width: 78px;
+    font-size: 15px;
+  }
+  .ride-timeline__segment {
+    margin-left: 92px;
+  }
+}
+
+/* Driver Section */
+.driver-section {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.driver-section__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.driver-section__identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.driver-section__avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+
+.driver-section__name {
+  font-family: var(--font-headline);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.driver-section__stats {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-on-surface-variant);
+}
+
+.driver-section__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.driver-section__bio {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-on-surface-variant);
+}
+
+.driver-reviews-grid {
+  padding-top: 16px;
+  border-top: 1px solid var(--color-surface-variant);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .driver-reviews-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.driver-review-box {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-container-low);
+}
+
+.driver-review-box__author {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-secondary);
+  margin-bottom: 4px;
+}
+
+.driver-review-box__text {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-on-surface-variant);
+}
+
+/* Vehicle & Safety Section */
+.vehicle-safety-card {
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 640px) {
+  .vehicle-safety-card {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.vehicle-safety__col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vehicle-safety__title {
+  font-family: var(--font-headline);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.vehicle-safety__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-on-surface-variant);
+}
+
+.vehicle-safety__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vehicle-safety__icon {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.safety-inline-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary);
+  padding-top: 4px;
+}
+
+.safety-inline-link:hover {
+  text-decoration: underline;
+}
+
+/* Sticky Booking Card */
+.booking-aside {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (min-width: 1024px) {
+  .booking-aside {
+    position: sticky;
+    top: 92px;
+  }
+}
+
+.booking-aside__price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.booking-aside__price {
+  font-family: var(--font-headline);
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.booking-aside__per-seat {
+  font-size: 13px;
+  color: var(--color-on-surface-variant);
+}
+
+.booking-breakdown {
+  padding-top: 12px;
+  border-top: 1px solid var(--color-surface-variant);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.booking-breakdown__row {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-on-surface-variant);
+}
+
+.booking-breakdown__val {
+  color: var(--color-secondary);
+}
+
+.booking-breakdown__total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: 600;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-surface-variant);
+  color: var(--color-secondary);
+}
+
+.booking-breakdown__total-val {
+  color: var(--color-primary);
+}
+
+.booking-confirm-link {
+  text-decoration: underline;
+  font-weight: 600;
+}

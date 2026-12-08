@@ -1,0 +1,270 @@
+/* Shared UI Primitives */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-state) var(--ease-state),
+    border-color var(--duration-state) var(--ease-state),
+    color var(--duration-state) var(--ease-state),
+    box-shadow var(--duration-state) var(--ease-state),
+    transform var(--duration-state) var(--ease-state);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-sm {
+  font-size: 13px;
+  line-height: 18px;
+  padding: 8px 16px;
+}
+
+.btn-md {
+  font-size: 15px;
+  line-height: 20px;
+  padding: 10px 20px;
+}
+
+.btn-lg {
+  font-size: 15px;
+  line-height: 20px;
+  padding: 12px 24px;
+}
+
+.btn-primary {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary);
+}
+
+.btn-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-secondary);
+  border-color: var(--color-outline-variant);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-surface-container-low);
+  border-color: var(--color-outline);
+}
+
+.btn-outline-blue {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  border-color: var(--color-outline-variant);
+}
+
+.btn-outline-blue:hover {
+  background-color: var(--color-surface-container);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* Badges & Pills */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.badge-sm {
+  padding: 3px 10px;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.3px;
+}
+
+.badge-success {
+  background-color: var(--color-success-container);
+  color: var(--color-success);
+}
+
+.badge-warning {
+  background-color: var(--color-warning-container);
+  color: var(--color-warning);
+}
+
+.badge-info {
+  background-color: var(--color-surface-container);
+  color: var(--color-primary);
+}
+
+.badge-neutral {
+  background-color: var(--color-secondary-container);
+  color: var(--color-secondary);
+}
+
+.badge-muted {
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface-variant);
+}
+
+/* Cards */
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-surface-variant);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-elevated {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-surface-variant);
+  box-shadow: var(--shadow-card);
+}
+
+.card-ice {
+  background-color: var(--color-surface-container-low);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-surface-variant);
+}
+
+/* Form Controls */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.field-hint {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-on-surface-variant);
+}
+
+.field-error {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-error);
+  font-weight: 500;
+}
+
+.input-control {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline-variant);
+  background-color: rgba(243, 247, 253, 0.55);
+  color: var(--color-on-surface);
+  font-size: 15px;
+  line-height: 22px;
+  padding: 10px 14px;
+  transition:
+    border-color var(--duration-state) var(--ease-state),
+    box-shadow var(--duration-state) var(--ease-state),
+    background-color var(--duration-state) var(--ease-state);
+}
+
+.input-control::placeholder {
+  color: var(--color-outline);
+}
+
+.input-control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  background-color: var(--color-surface);
+  box-shadow: 0 0 0 3px rgba(0, 76, 172, 0.16);
+}
+
+.input-control:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon-left {
+  position: absolute;
+  left: 12px;
+  color: var(--color-primary);
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.input-with-icon .input-control {
+  padding-left: 38px;
+}
+
+.input-icon-btn {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: 0;
+  color: var(--color-on-surface-variant);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.input-icon-btn:hover {
+  color: var(--color-secondary);
+}
+
+.checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-on-surface);
+  cursor: pointer;
+}
+
+.checkbox-input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-primary-container);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Status Banners */
+.status-banner {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.status-banner-success {
+  background-color: var(--color-success-container);
+  color: var(--color-success);
+}

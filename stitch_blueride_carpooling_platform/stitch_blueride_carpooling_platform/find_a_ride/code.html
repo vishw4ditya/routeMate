@@ -1,0 +1,491 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find a Ride — BlueRoute</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-orange': '#F59E0B',
+        'accent-orange-dark': '#B45309',
+        'hero-navy': '#071E36',
+        'hero-ocean': '#0E4C92',
+        'success': '#15803D',
+        'success-container': '#DCFCE7',
+        'warning': '#B45309',
+        'warning-container': '#FEF3C7',
+        'light-primary': '#004CAC',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1463D6',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#0A2540',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D2E4FF',
+        'light-on-secondary-container': '#0A2540',
+        'light-tertiary': '#904D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE3',
+        'light-on-tertiary-container': '#6E3900',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#0C1D2D',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E4EFFF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F7FD',
+        'light-surface-container': '#EBF2FC',
+        'light-surface-container-high': '#DAE9FF',
+        'light-surface-container-highest': '#D3E4FB',
+        'light-on-surface': '#0C1D2D',
+        'light-surface-variant': '#DEE2F2',
+        'light-on-surface-variant': '#424753',
+        'light-outline': '#727785',
+        'light-outline-variant': '#C2C6D6',
+        'light-inverse-surface': '#0A2540',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#AFC6FF',
+        'light-shadow': '#0A2540',
+        'light-scrim': '#071E36',
+        'dark-primary': '#AFC6FF',
+        'dark-on-primary': '#002D6D',
+        'dark-primary-container': '#1463D6',
+        'dark-on-primary-container': '#E2E8FF',
+        'dark-secondary': '#B0C8EB',
+        'dark-on-secondary': '#19324D',
+        'dark-secondary-container': '#314865',
+        'dark-on-secondary-container': '#9FB7D9',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#9F5500',
+        'dark-on-tertiary-container': '#FFE3D0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031425',
+        'dark-on-background': '#D3E4FB',
+        'dark-surface': '#031425',
+        'dark-surface-dim': '#031425',
+        'dark-surface-bright': '#2B3A4D',
+        'dark-surface-container-lowest': '#000F1F',
+        'dark-surface-container-low': '#0C1D2D',
+        'dark-surface-container': '#102132',
+        'dark-surface-container-high': '#1B2B3D',
+        'dark-surface-container-highest': '#263648',
+        'dark-on-surface': '#D3E4FB',
+        'dark-surface-variant': '#424753',
+        'dark-on-surface-variant': '#C2C6D6',
+        'dark-outline': '#8C909F',
+        'dark-outline-variant': '#424753',
+        'dark-inverse-surface': '#D3E4FB',
+        'dark-inverse-on-surface': '#223243',
+        'dark-inverse-primary': '#0059C7',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada Big"', 'sans-serif'],
+        'headline': ['"Radio Canada Big"', 'sans-serif'],
+        'title': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Afacad Flux"', 'sans-serif'],
+        'label': ['"Afacad Flux"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;500;600;700&amp;family=Radio+Canada+Big:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Header -->
+  <header class="bg-light-secondary text-light-inverse-on-surface sticky top-0 z-30 border-b border-light-inverse-on-surface/10">
+    <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin py-4 flex items-center justify-between gap-4">
+      <a href="../home/Home.html" class="inline-flex items-center gap-2.5 text-light-inverse-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary rounded-md">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_car</span>
+        </span>
+        <span class="font-headline text-headline-sm tracking-tight" data-design-text-token="headline-sm">BlueRoute</span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-7">
+        <a href="../home/Home.html" class="font-body text-label-lg text-light-inverse-on-surface/85 hover:text-light-inverse-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+        <a href="../find-a-ride/FindARide.html" aria-current="page" class="font-body text-label-lg text-light-inverse-on-surface border-b-2 border-accent-orange pb-0.5" data-design-text-token="label-lg">Carpool</a>
+        <a href="../bus-travel/BusTravel.html" class="font-body text-label-lg text-light-inverse-on-surface/85 hover:text-light-inverse-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Bus</a>
+        <a href="../about/About.html" class="font-body text-label-lg text-light-inverse-on-surface/85 hover:text-light-inverse-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">About</a>
+        <a href="../publish-a-ride/PublishARide.html" class="font-body text-label-lg text-light-inverse-on-surface/85 hover:text-light-inverse-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Publish</a>
+      </nav>
+
+      <div class="hidden sm:flex items-center gap-3">
+        <select aria-label="Language" class="rounded-full bg-light-inverse-surface/60 border border-light-inverse-on-surface/25 text-light-inverse-on-surface text-label-md pl-3 pr-8 py-1.5">
+          <option value="en" class="text-light-on-surface bg-light-surface">EN</option>
+          <option value="es" class="text-light-on-surface bg-light-surface">ES</option>
+        </select>
+        <a href="../login/LogIn.html" class="rounded-full border border-light-inverse-on-surface/35 px-4 py-2 text-label-md text-light-inverse-on-surface hover:bg-light-inverse-on-surface/10 transition-colors duration-state-change" data-design-text-token="label-md">Log in</a>
+        <a href="../signup/SignUp.html" class="rounded-full bg-light-primary-container text-light-on-primary-container px-5 py-2 text-label-md hover:bg-light-primary transition-colors duration-state-change" data-design-text-token="label-md">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search Strip -->
+  <section class="bg-light-surface border-b border-light-surface-variant py-5">
+    <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin">
+      <form class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+        <div class="lg:col-span-3 flex flex-col gap-1">
+          <label for="filter-from" class="text-label-md text-light-secondary" data-design-text-token="label-md">From</label>
+          <input id="filter-from" type="text" value="San Francisco, CA" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low/50 px-3.5 py-2 text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        </div>
+        <div class="lg:col-span-3 flex flex-col gap-1">
+          <label for="filter-to" class="text-label-md text-light-secondary" data-design-text-token="label-md">To</label>
+          <input id="filter-to" type="text" value="Los Angeles, CA" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low/50 px-3.5 py-2 text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        </div>
+        <div class="lg:col-span-2 flex flex-col gap-1">
+          <label for="filter-date" class="text-label-md text-light-secondary" data-design-text-token="label-md">Date</label>
+          <input id="filter-date" type="date" value="2026-12-14" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low/50 px-3.5 py-2 text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        </div>
+        <div class="lg:col-span-2 flex flex-col gap-1">
+          <label for="filter-seats" class="text-label-md text-light-secondary" data-design-text-token="label-md">Passengers</label>
+          <select id="filter-seats" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low/50 px-3.5 py-2 text-body-md text-light-on-surface tabular-nums">
+            <option value="1">1 seat</option>
+            <option value="2" selected>2 seats</option>
+            <option value="3">3 seats</option>
+          </select>
+        </div>
+        <div class="lg:col-span-2">
+          <button type="button" id="update-search-btn" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-light-primary-container text-light-on-primary-container px-5 py-2.5 text-label-lg hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+            <span data-design-text-token="label-lg">Update</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <main class="flex-1 max-w-[1200px] w-full mx-auto px-gutter-md sm:px-page-margin py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Filters Sidebar -->
+      <aside class="lg:col-span-4 bg-light-surface rounded-lg p-6 border border-light-surface-variant shadow-sm flex flex-col gap-6">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-light-secondary" data-design-text-token="headline-sm">Filters</h2>
+          <button type="button" id="reset-filters-btn" class="text-label-md text-light-primary hover:underline" data-design-text-token="label-md">Reset all</button>
+        </div>
+
+        <!-- Max Price -->
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <label for="max-price" class="text-label-md text-light-secondary" data-design-text-token="label-md">Max price per seat</label>
+            <span id="max-price-val" class="font-mono text-label-md text-light-primary tabular-nums" data-design-text-token="label-md">$45</span>
+          </div>
+          <input id="max-price" type="range" min="15" max="60" value="45" class="w-full accent-light-primary-container">
+        </div>
+
+        <!-- Departure Time -->
+        <fieldset class="flex flex-col gap-2">
+          <legend class="text-label-md text-light-secondary mb-1" data-design-text-token="label-md">Departure time</legend>
+          <label class="inline-flex items-center gap-2.5 text-body-md text-light-on-surface cursor-pointer">
+            <input type="checkbox" class="time-filter rounded border-light-outline-variant text-light-primary-container" value="morning" checked>
+            <span>Before 12:00 PM (Morning)</span>
+          </label>
+          <label class="inline-flex items-center gap-2.5 text-body-md text-light-on-surface cursor-pointer">
+            <input type="checkbox" class="time-filter rounded border-light-outline-variant text-light-primary-container" value="afternoon" checked>
+            <span>12:00 PM – 06:00 PM (Afternoon)</span>
+          </label>
+          <label class="inline-flex items-center gap-2.5 text-body-md text-light-on-surface cursor-pointer">
+            <input type="checkbox" class="time-filter rounded border-light-outline-variant text-light-primary-container" value="evening" checked>
+            <span>After 06:00 PM (Evening)</span>
+          </label>
+        </fieldset>
+
+        <!-- Amenities -->
+        <fieldset class="flex flex-col gap-2">
+          <legend class="text-label-md text-light-secondary mb-1" data-design-text-token="label-md">Amenities &amp; preferences</legend>
+          <label class="inline-flex items-center gap-2.5 text-body-md text-light-on-surface cursor-pointer">
+            <input type="checkbox" id="filter-instant" class="amenity-filter rounded border-light-outline-variant text-light-primary-container">
+            <span>Instant booking</span>
+          </label>
+          <label class="inline-flex items-center gap-2.5 text-body-md text-light-on-surface cursor-pointer">
+            <input type="checkbox" id="filter-ev" class="amenity-filter rounded border-light-outline-variant text-light-primary-container">
+            <span>Electric / Hybrid vehicle</span>
+          </label>
+          <label class="inline-flex items-center gap-2.5 text-body-md text-light-on-surface cursor-pointer">
+            <input type="checkbox" id="filter-luggage" class="amenity-filter rounded border-light-outline-variant text-light-primary-container">
+            <span>Large luggage space</span>
+          </label>
+        </fieldset>
+
+        <!-- Quick Demo Trigger for Empty State -->
+        <div class="pt-4 border-t border-light-surface-variant">
+          <button type="button" id="demo-empty-btn" class="w-full rounded-full border border-light-outline-variant py-2 text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change" data-design-text-token="label-md">
+            Preview empty-results state
+          </button>
+        </div>
+      </aside>
+
+      <!-- Results Column -->
+      <div class="lg:col-span-8 flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 class="font-headline text-headline-md text-light-secondary" data-design-text-token="headline-md">San Francisco → Los Angeles</h1>
+            <p id="results-count" class="text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">4 rides available · Mon, Dec 14</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="sort-select" class="text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Sort by:</label>
+            <select id="sort-select" class="rounded-full border border-light-outline-variant bg-light-surface px-4 py-1.5 text-label-md text-light-secondary focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <option value="earliest">Earliest departure</option>
+              <option value="lowest">Lowest price</option>
+              <option value="rating">Highest driver rating</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Ride Cards List -->
+        <div id="rides-list" class="flex flex-col gap-4">
+          <!-- Ride 1 -->
+          <article class="ride-card bg-light-surface rounded-lg p-5 sm:p-6 border border-light-surface-variant shadow-sm hover:border-light-primary-container transition-colors duration-state-change flex flex-col gap-4" data-price="36" data-time="morning" data-rating="4.9" data-instant="true" data-ev="true" data-luggage="true">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div class="flex items-center gap-6">
+                <div>
+                  <p class="font-mono text-title-md text-light-secondary tabular-nums" data-design-text-token="title-md">08:30 AM</p>
+                  <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">SF Caltrain</p>
+                </div>
+                <div class="flex flex-col items-center">
+                  <span class="text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">5h 55m</span>
+                  <div class="w-16 h-0.5 bg-light-outline-variant my-1"></div>
+                  <span class="text-label-sm text-light-primary" data-design-text-token="label-sm">Direct</span>
+                </div>
+                <div>
+                  <p class="font-mono text-title-md text-light-secondary tabular-nums" data-design-text-token="title-md">02:25 PM</p>
+                  <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">LA Union Station</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">$36</p>
+                <p class="text-body-sm text-success tabular-nums" data-design-text-token="body-sm">3 seats left</p>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-light-surface-variant flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2LV3n0CvK9TzHIyPR5ks34hF7Br1dQb-yFaJo4ZQ2Ay7gIS4d1kEqRCZsyyDH3WfJXuvH_4iHkuZVn0FEOg-wk8DHdpl6OsU57Z8JM_RO1CQY_n8CEiqo5jOM_GfvuvnZaRKM6mUBQIGzRbZHb--ExfHA5RVt55sQxaGkUjCtZdecOBYE-xExVJWySswaYB_huCxC2yISGeKGmDdrtOWcbz6dYQNPLd0q-M_Fk5Fb1QRxwvAXWw" alt="Elena M." class="w-10 h-10 rounded-full object-cover">
+                <div>
+                  <p class="text-label-md text-light-secondary" data-design-text-token="label-md">Elena M. · <span class="text-accent-orange-dark tabular-nums">4.9 ★ (64)</span></p>
+                  <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">2024 Honda Accord Hybrid · Instant booking</p>
+                </div>
+              </div>
+              <a href="../ride-details/RideDetails.html" class="rounded-full bg-light-primary-container text-light-on-primary-container px-5 py-2 text-label-md hover:bg-light-primary transition-colors duration-state-change" data-design-text-token="label-md">View details</a>
+            </div>
+          </article>
+
+          <!-- Ride 2 -->
+          <article class="ride-card bg-light-surface rounded-lg p-5 sm:p-6 border border-light-surface-variant shadow-sm hover:border-light-primary-container transition-colors duration-state-change flex flex-col gap-4" data-price="34" data-time="morning" data-rating="4.8" data-instant="true" data-ev="true" data-luggage="false">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div class="flex items-center gap-6">
+                <div>
+                  <p class="font-mono text-title-md text-light-secondary tabular-nums" data-design-text-token="title-md">09:15 AM</p>
+                  <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">SF Civic Center</p>
+                </div>
+                <div class="flex flex-col items-center">
+                  <span class="text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">6h 05m</span>
+                  <div class="w-16 h-0.5 bg-light-outline-variant my-1"></div>
+                  <span class="text-label-sm text-light-primary" data-design-text-token="label-sm">1 stop</span>
+                </div>
+                <div>
+                  <p class="font-mono text-title-md text-light-secondary tabular-nums" data-design-text-token="title-md">03:20 PM</p>
+                  <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Santa Monica Pier</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">$34</p>
+                <p class="text-body-sm text-success tabular-nums" data-design-text-token="body-sm">2 seats left</p>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-light-surface-variant flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsvdkVMdjnJ9JjBIg15oOlVmhtzoZKZ-464wDT6OQoK-1ieBpGrnRyns2YPVkqUXtjKszT4Uu_iJ2J0QH6m0zSmp9cwrnNl1-w1PGDDroPTssnOhQU_ZXhZbGciftiCkIMWV19waaBhx54EintybGo51KVZ8sEg4Gh8EXPafFDSJNvq1uTo1UkoVqunhPnL0Xtk8F-67tL7p5Ald8OZGRY8kdd4aSjdUARYgHxGzMLDOHu1unJEc8" alt="Marcus T." class="w-10 h-10 rounded-full object-cover">
+                <div>
+                  <p class="text-label-md text-light-secondary" data-design-text-token="label-md">Marcus T. · <span class="text-accent-orange-dark tabular-nums">4.8 ★ (41)</span></p>
+                  <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">2023 Volkswagen ID.4 · EV</p>
+                </div>
+              </div>
+              <a href="../ride-details/RideDetails.html" class="rounded-full bg-light-primary-container text-light-on-primary-container px-5 py-2 text-label-md hover:bg-light-primary transition-colors duration-state-change" data-design-text-token="label-md">View details</a>
+            </div>
+          </article>
+
+          <!-- Ride 3 -->
+          <article class="ride-card bg-light-surface rounded-lg p-5 sm:p-6 border border-light-surface-variant shadow-sm hover:border-light-primary-container transition-colors duration-state-change flex flex-col gap-4" data-price="42" data-time="afternoon" data-rating="5.0" data-instant="false" data-ev="false" data-luggage="true">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div class="flex items-center gap-6">
+                <div>
+                  <p class="font-mono text-title-md text-light-secondary tabular-nums" data-design-text-token="title-md">01:40 PM</p>
+                  <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Oakland BART</p>
+                </div>
+                <div class="flex flex-col items-center">
+                  <span class="text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">5h 50m</span>
+                  <div class="w-16 h-0.5 bg-light-outline-variant my-1"></div>
+                  <span class="text-label-sm text-light-primary" data-design-text-token="label-sm">Direct</span>
+                </div>
+                <div>
+                  <p class="font-mono text-title-md text-light-secondary tabular-nums" data-design-text-token="title-md">07:30 PM</p>
+                  <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pasadena Old Town</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">$42</p>
+                <p class="text-body-sm text-warning tabular-nums" data-design-text-token="body-sm">1 seat left</p>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-light-surface-variant flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBi6tHF8_J6ogbZTv6itX0MSICiQaGKKC7mrmNRx8KPp1lhao7cR7oJ5Yca8HIB1iYSS_WFJRkLreJPRG8zPtm-sIAVMbMsvxf4tvfccvQI_6tGNzY_auKRA7kivCSNjGcA4XgNsUpNbDqpOWv1WAfoMsJe5hDx0ECEbSBZ7fX4bcfsFnMdGn3pJ2CbnSh0ny3DFwo4eSEj9uSTOPGRNtOMLZ11KNXovRoYjj1BU8r8DDqodW8i" alt="Priya K." class="w-10 h-10 rounded-full object-cover">
+                <div>
+                  <p class="text-label-md text-light-secondary" data-design-text-token="label-md">Priya K. · <span class="text-accent-orange-dark tabular-nums">5.0 ★ (89)</span></p>
+                  <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">2024 Toyota Camry · Large trunk</p>
+                </div>
+              </div>
+              <a href="../ride-details/RideDetails.html" class="rounded-full bg-light-primary-container text-light-on-primary-container px-5 py-2 text-label-md hover:bg-light-primary transition-colors duration-state-change" data-design-text-token="label-md">View details</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" hidden class="bg-light-surface rounded-lg p-10 border border-light-surface-variant text-center flex flex-col items-center gap-3">
+          <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-light-surface-container text-light-primary">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">search_off</span>
+          </span>
+          <h2 class="font-headline text-headline-sm text-light-secondary" data-design-text-token="headline-sm">No rides match your filters</h2>
+          <p class="text-body-md text-light-on-surface-variant max-w-md" data-design-text-token="body-md">Try raising your maximum price, widening the departure window, or checking express bus routes for this corridor.</p>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button type="button" id="clear-empty-btn" class="rounded-full bg-light-primary-container text-light-on-primary-container px-5 py-2.5 text-label-md hover:bg-light-primary transition-colors duration-state-change" data-design-text-token="label-md">Clear all filters</button>
+            <a href="../bus-travel/BusTravel.html" class="rounded-full border border-light-outline-variant text-light-secondary px-5 py-2.5 text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change" data-design-text-token="label-md">Check bus routes</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-light-secondary text-light-inverse-on-surface py-8 mt-auto">
+    <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin flex flex-wrap items-center justify-between gap-4 text-body-sm text-light-inverse-on-surface/75">
+      <p data-design-text-token="body-sm">© 2026 BlueRoute Mobility Inc.</p>
+      <div class="flex items-center gap-5">
+        <a href="../help-and-safety/HelpAndSafety.html" class="hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Help &amp; safety</a>
+        <a href="../about/About.html" class="hover:text-light-inverse-on-surface" data-design-text-token="body-sm">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const priceInput = document.getElementById('max-price');
+      const priceVal = document.getElementById('max-price-val');
+      const cards = Array.from(document.querySelectorAll('.ride-card'));
+      const emptyState = document.getElementById('empty-state');
+      const countEl = document.getElementById('results-count');
+      const timeChecks = Array.from(document.querySelectorAll('.time-filter'));
+      const instantCheck = document.getElementById('filter-instant');
+      const evCheck = document.getElementById('filter-ev');
+      const luggageCheck = document.getElementById('filter-luggage');
+
+      function applyFilters() {
+        const maxP = Number(priceInput.value);
+        priceVal.textContent = '$' + maxP;
+        const activeTimes = timeChecks.filter(c => c.checked).map(c => c.value);
+        let visible = 0;
+        cards.forEach(card => {
+          const p = Number(card.dataset.price);
+          const t = card.dataset.time;
+          const okPrice = p <= maxP;
+          const okTime = activeTimes.includes(t);
+          const okInstant = !instantCheck.checked || card.dataset.instant === 'true';
+          const okEv = !evCheck.checked || card.dataset.ev === 'true';
+          const okLug = !luggageCheck.checked || card.dataset.luggage === 'true';
+          const show = okPrice && okTime && okInstant && okEv && okLug;
+          card.style.display = show ? 'flex' : 'none';
+          if (show) visible++;
+        });
+        countEl.textContent = visible + (visible === 1 ? ' ride available' : ' rides available') + ' · Mon, Dec 14';
+        if (visible === 0) emptyState.removeAttribute('hidden');
+        else emptyState.setAttribute('hidden', '');
+      }
+
+      function resetAll() {
+        priceInput.value = 45;
+        timeChecks.forEach(c => c.checked = true);
+        instantCheck.checked = false;
+        evCheck.checked = false;
+        luggageCheck.checked = false;
+        applyFilters();
+      }
+
+      priceInput.addEventListener('input', applyFilters);
+      timeChecks.forEach(c => c.addEventListener('change', applyFilters));
+      [instantCheck, evCheck, luggageCheck].forEach(c => c.addEventListener('change', applyFilters));
+      document.getElementById('reset-filters-btn').addEventListener('click', resetAll);
+      document.getElementById('clear-empty-btn').addEventListener('click', resetAll);
+      document.getElementById('demo-empty-btn').addEventListener('click', function () {
+        priceInput.value = 15;
+        applyFilters();
+      });
+    })();
+  </script>
+
+
+</body></html>

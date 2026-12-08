@@ -1,0 +1,140 @@
+.publish-container {
+  max-width: 780px;
+  margin-inline: auto;
+  padding-block: 40px;
+}
+
+.publish-header {
+  margin-bottom: 32px;
+}
+
+.publish-title {
+  font-family: var(--font-headline);
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 700;
+  color: var(--color-secondary);
+  margin-bottom: 8px;
+}
+
+@media (min-width: 768px) {
+  .publish-title {
+    font-size: 36px;
+    line-height: 44px;
+    letter-spacing: -0.5px;
+  }
+}
+
+.publish-subtitle {
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--color-on-surface-variant);
+}
+
+.publish-progress {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.publish-progress__step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.publish-progress__bar {
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-variant);
+  transition: background-color var(--duration-state) var(--ease-state);
+}
+
+.publish-progress__bar--active {
+  background-color: var(--color-primary-container);
+}
+
+.publish-progress__label {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--color-on-surface-variant);
+}
+
+.publish-progress__label--active {
+  color: var(--color-primary);
+}
+
+.publish-card {
+  padding: 24px;
+}
+
+@media (min-width: 640px) {
+  .publish-card {
+    padding: 32px;
+  }
+}
+
+.publish-step {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.publish-step__title {
+  font-family: var(--font-headline);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.publish-two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .publish-two-col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.publish-fair-share {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-success);
+  font-weight: 500;
+}
+
+.publish-actions-end {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 8px;
+}
+
+.publish-actions-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.publish-review-box {
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-container-low);
+  border: 1px solid var(--color-surface-variant);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.publish-review-box strong {
+  color: var(--color-secondary);
+}

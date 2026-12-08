@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — BlueRoute</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-orange': '#F59E0B',
+        'accent-orange-dark': '#B45309',
+        'hero-navy': '#071E36',
+        'hero-ocean': '#0E4C92',
+        'success': '#15803D',
+        'success-container': '#DCFCE7',
+        'warning': '#B45309',
+        'warning-container': '#FEF3C7',
+        'light-primary': '#004CAC',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1463D6',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#0A2540',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D2E4FF',
+        'light-on-secondary-container': '#0A2540',
+        'light-tertiary': '#904D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE3',
+        'light-on-tertiary-container': '#6E3900',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#0C1D2D',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E4EFFF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F7FD',
+        'light-surface-container': '#EBF2FC',
+        'light-surface-container-high': '#DAE9FF',
+        'light-surface-container-highest': '#D3E4FB',
+        'light-on-surface': '#0C1D2D',
+        'light-surface-variant': '#DEE2F2',
+        'light-on-surface-variant': '#424753',
+        'light-outline': '#727785',
+        'light-outline-variant': '#C2C6D6',
+        'light-inverse-surface': '#0A2540',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#AFC6FF',
+        'light-shadow': '#0A2540',
+        'light-scrim': '#071E36',
+        'dark-primary': '#AFC6FF',
+        'dark-on-primary': '#002D6D',
+        'dark-primary-container': '#1463D6',
+        'dark-on-primary-container': '#E2E8FF',
+        'dark-secondary': '#B0C8EB',
+        'dark-on-secondary': '#19324D',
+        'dark-secondary-container': '#314865',
+        'dark-on-secondary-container': '#9FB7D9',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#9F5500',
+        'dark-on-tertiary-container': '#FFE3D0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031425',
+        'dark-on-background': '#D3E4FB',
+        'dark-surface': '#031425',
+        'dark-surface-dim': '#031425',
+        'dark-surface-bright': '#2B3A4D',
+        'dark-surface-container-lowest': '#000F1F',
+        'dark-surface-container-low': '#0C1D2D',
+        'dark-surface-container': '#102132',
+        'dark-surface-container-high': '#1B2B3D',
+        'dark-surface-container-highest': '#263648',
+        'dark-on-surface': '#D3E4FB',
+        'dark-surface-variant': '#424753',
+        'dark-on-surface-variant': '#C2C6D6',
+        'dark-outline': '#8C909F',
+        'dark-outline-variant': '#424753',
+        'dark-inverse-surface': '#D3E4FB',
+        'dark-inverse-on-surface': '#223243',
+        'dark-inverse-primary': '#0059C7',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada Big"', 'sans-serif'],
+        'headline': ['"Radio Canada Big"', 'sans-serif'],
+        'title': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Afacad Flux"', 'sans-serif'],
+        'label': ['"Afacad Flux"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;500;600;700&amp;family=Radio+Canada+Big:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Header -->
+  <header class="bg-light-secondary text-light-inverse-on-surface sticky top-0 z-30 border-b border-light-inverse-on-surface/10">
+    <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin py-4 flex items-center justify-between gap-4">
+      <a href="../home/Home.html" class="inline-flex items-center gap-2.5 text-light-inverse-on-surface rounded-md">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_car</span>
+        </span>
+        <span class="font-headline text-headline-sm tracking-tight" data-design-text-token="headline-sm">BlueRoute</span>
+      </a>
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-7">
+        <a href="../home/Home.html" class="font-body text-label-lg text-light-inverse-on-surface/85 hover:text-light-inverse-on-surface" data-design-text-token="label-lg">Home</a>
+        <a href="../find-a-ride/FindARide.html" class="font-body text-label-lg text-light-inverse-on-surface/85 hover:text-light-inverse-on-surface" data-design-text-token="label-lg">Carpool</a>
+        <a href="../bus-travel/BusTravel.html" class="font-body text-label-lg text-light-inverse-on-surface/85 hover:text-light-inverse-on-surface" data-design-text-token="label-lg">Bus</a>
+        <a href="../about/About.html" aria-current="page" class="font-body text-label-lg text-light-inverse-on-surface border-b-2 border-accent-orange pb-0.5" data-design-text-token="label-lg">About</a>
+        <a href="../publish-a-ride/PublishARide.html" class="font-body text-label-lg text-light-inverse-on-surface/85 hover:text-light-inverse-on-surface" data-design-text-token="label-lg">Publish</a>
+      </nav>
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="../login/LogIn.html" class="rounded-full border border-light-inverse-on-surface/35 px-4 py-2 text-label-md text-light-inverse-on-surface" data-design-text-token="label-md">Log in</a>
+        <a href="../signup/SignUp.html" class="rounded-full bg-light-primary-container text-light-on-primary-container px-5 py-2 text-label-md" data-design-text-token="label-md">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Mission Hero -->
+    <section class="py-section bg-light-surface-container-low">
+      <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-5">
+          <h1 class="font-headline text-headline-lg-mobile md:text-display-lg text-light-secondary text-balance" data-design-text-token="display-lg">
+            Making every empty seat count.
+          </h1>
+          <p class="text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Every day, millions of cars travel between cities with three or four empty seats. BlueRoute connects verified drivers and passengers so intercity travel becomes more affordable, social, and lower-emission.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="../find-a-ride/FindARide.html" class="rounded-full bg-light-primary-container text-light-on-primary-container px-6 py-3 text-label-lg hover:bg-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Find your next ride</a>
+            <a href="../publish-a-ride/PublishARide.html" class="rounded-full bg-light-surface border border-light-outline-variant text-light-secondary px-6 py-3 text-label-lg hover:bg-light-surface-container transition-colors duration-state-change" data-design-text-token="label-lg">Offer empty seats</a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBAQOT-hgiEtD0QXKnb6YO4dZTW3h3CrRVZl_DsoWoEglzjNWuTQULIgdjvCUJsnjXOiGWBjApX38CBSur9gjkUuHSeCHQPI7BKvyj8k50snRLFwetiLwtA_zUXqucj4Ah5c7fpgmX5yGV7w4YLxwgwEcmhcfsh6qALBvVR6PT20cAFFPH6tyZ2jVyO-zROUzivV0gN_BKkGSa6T-q2GJFTopzp5Mnlt7oWPN4ug1MwvrjHi1uu6Is5" alt="Travelers loading bags into a blue SUV before a morning carpool trip" class="w-full h-72 sm:h-80 object-cover rounded-xl shadow-md">
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & Safety Practices -->
+    <section class="py-section bg-light-surface">
+      <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin">
+        <div class="max-w-2xl mb-10">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-secondary mb-3" data-design-text-token="headline-lg">How trust works on BlueRoute</h2>
+          <p class="text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">Safety is built into every step before, during, and after a trip.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <article class="bg-light-surface-container-low rounded-lg p-6 border border-light-surface-variant flex flex-col gap-3 h-full">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container text-light-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+            </span>
+            <h3 class="font-headline text-headline-sm text-light-secondary" data-design-text-token="headline-sm">ID &amp; license checks</h3>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">All drivers verify their driver’s license and government ID, and passengers verify their identity before booking.</p>
+          </article>
+
+          <article class="bg-light-surface-container-low rounded-lg p-6 border border-light-surface-variant flex flex-col gap-3 h-full">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container text-light-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+            </span>
+            <h3 class="font-headline text-headline-sm text-light-secondary" data-design-text-token="headline-sm">Escrow-protected fares</h3>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Payments stay inside BlueRoute until the trip finishes, protecting both riders and drivers from no-shows.</p>
+          </article>
+
+          <article class="bg-light-surface-container-low rounded-lg p-6 border border-light-surface-variant flex flex-col gap-3 h-full">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container text-light-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">support_agent</span>
+            </span>
+            <h3 class="font-headline text-headline-sm text-light-secondary" data-design-text-token="headline-sm">24/7 live trip support</h3>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Share your live route link with family and reach our dedicated safety desk any hour of the day.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="py-14 bg-hero-navy text-light-inverse-on-surface">
+      <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-md mb-2" data-design-text-token="headline-md">Ready for your next trip?</h2>
+          <p class="text-body-lg text-light-inverse-on-surface/80" data-design-text-token="body-lg">Join over 1.2 million verified travelers sharing rides across North America.</p>
+        </div>
+        <a href="../signup/SignUp.html" class="rounded-full bg-light-primary-container text-light-on-primary-container px-7 py-3.5 text-label-lg hover:bg-light-primary transition-colors duration-state-change shrink-0" data-design-text-token="label-lg">Create free account</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-light-secondary text-light-inverse-on-surface py-8 mt-auto border-t border-light-inverse-on-surface/10">
+    <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin flex flex-wrap items-center justify-between gap-4 text-body-sm text-light-inverse-on-surface/75">
+      <p data-design-text-token="body-sm">© 2026 BlueRoute Mobility Inc.</p>
+      <a href="../help-and-safety/HelpAndSafety.html" class="hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Help &amp; safety</a>
+    </div>
+  </footer>
+
+
+</body></html>

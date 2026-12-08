@@ -1,0 +1,658 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlueRoute — Ride smarter. Save together.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-orange': '#F59E0B',
+        'accent-orange-dark': '#B45309',
+        'hero-navy': '#071E36',
+        'hero-ocean': '#0E4C92',
+        'success': '#15803D',
+        'success-container': '#DCFCE7',
+        'warning': '#B45309',
+        'warning-container': '#FEF3C7',
+        'light-primary': '#004CAC',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1463D6',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#0A2540',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D2E4FF',
+        'light-on-secondary-container': '#0A2540',
+        'light-tertiary': '#904D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE3',
+        'light-on-tertiary-container': '#6E3900',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#0C1D2D',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E4EFFF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F7FD',
+        'light-surface-container': '#EBF2FC',
+        'light-surface-container-high': '#DAE9FF',
+        'light-surface-container-highest': '#D3E4FB',
+        'light-on-surface': '#0C1D2D',
+        'light-surface-variant': '#DEE2F2',
+        'light-on-surface-variant': '#424753',
+        'light-outline': '#727785',
+        'light-outline-variant': '#C2C6D6',
+        'light-inverse-surface': '#0A2540',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#AFC6FF',
+        'light-shadow': '#0A2540',
+        'light-scrim': '#071E36',
+        'dark-primary': '#AFC6FF',
+        'dark-on-primary': '#002D6D',
+        'dark-primary-container': '#1463D6',
+        'dark-on-primary-container': '#E2E8FF',
+        'dark-secondary': '#B0C8EB',
+        'dark-on-secondary': '#19324D',
+        'dark-secondary-container': '#314865',
+        'dark-on-secondary-container': '#9FB7D9',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#9F5500',
+        'dark-on-tertiary-container': '#FFE3D0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031425',
+        'dark-on-background': '#D3E4FB',
+        'dark-surface': '#031425',
+        'dark-surface-dim': '#031425',
+        'dark-surface-bright': '#2B3A4D',
+        'dark-surface-container-lowest': '#000F1F',
+        'dark-surface-container-low': '#0C1D2D',
+        'dark-surface-container': '#102132',
+        'dark-surface-container-high': '#1B2B3D',
+        'dark-surface-container-highest': '#263648',
+        'dark-on-surface': '#D3E4FB',
+        'dark-surface-variant': '#424753',
+        'dark-on-surface-variant': '#C2C6D6',
+        'dark-outline': '#8C909F',
+        'dark-outline-variant': '#424753',
+        'dark-inverse-surface': '#D3E4FB',
+        'dark-inverse-on-surface': '#223243',
+        'dark-inverse-primary': '#0059C7',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada Big"', 'sans-serif'],
+        'headline': ['"Radio Canada Big"', 'sans-serif'],
+        'title': ['"Afacad Flux"', 'sans-serif'],
+        'body': ['"Afacad Flux"', 'sans-serif'],
+        'label': ['"Afacad Flux"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;500;600;700&amp;family=Radio+Canada+Big:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Hero + Overlaid Navigation -->
+  <div class="relative bg-hero-navy text-light-inverse-on-surface overflow-hidden">
+    <!-- Hero Background Image -->
+    <div class="relative min-h-[620px] lg:min-h-[680px] flex flex-col justify-between">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbI0GZ3E2UM2CMtKHZq319M07u4GKGl0qHiTSLrO5dqP2KIh01xGQJG_2DTyrdlrTQjRwXKy7uvTHfu5qcmueN-827L5vBJWhlN7tKtH1Ay7dP89prUc3qsBYz7o5L33xAgCu62omHuxHQPyMxkEwtGhsKAj6Drqod5cQnoYfgiWeWM1wYxJorRPZtAFsQsb4TFkX_2YjwE-pqxQwsq-DoM2jLjN1-SjI7qN1GWwMZ3a31Yw" alt="Sleek ocean-blue sedan illuminated by a cool blue studio halo" class="absolute inset-0 w-full h-full object-cover object-center opacity-90 pointer-events-none">
+      <div class="absolute inset-0 bg-gradient-to-b from-hero-navy/90 via-hero-navy/60 to-hero-navy/95 pointer-events-none"></div>
+
+      <!-- Shared Header -->
+      <header class="relative z-30 w-full max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin py-5 flex items-center justify-between gap-4">
+        <a href="../home/Home.html" class="inline-flex items-center gap-2.5 text-light-inverse-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary rounded-md">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_car</span>
+          </span>
+          <span class="font-headline text-headline-sm tracking-tight" data-design-text-token="headline-sm">BlueRoute</span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-7">
+          <a href="../home/Home.html" aria-current="page" class="font-body text-label-lg text-light-inverse-on-surface border-b-2 border-accent-orange pb-0.5" data-design-text-token="label-lg">Home</a>
+          <a href="../find-a-ride/FindARide.html" class="font-body text-label-lg text-light-inverse-on-surface/85 hover:text-light-inverse-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Carpool</a>
+          <a href="../bus-travel/BusTravel.html" class="font-body text-label-lg text-light-inverse-on-surface/85 hover:text-light-inverse-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Bus</a>
+          <a href="../about/About.html" class="font-body text-label-lg text-light-inverse-on-surface/85 hover:text-light-inverse-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">About</a>
+          <div class="relative">
+            <button type="button" id="more-menu-btn" aria-expanded="false" aria-controls="more-menu" class="inline-flex items-center gap-1 font-body text-label-lg text-light-inverse-on-surface/85 hover:text-light-inverse-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary rounded-md transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">More</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="more-menu" hidden class="absolute right-0 mt-2 w-52 rounded-lg bg-light-surface text-light-on-surface shadow-xl border border-light-surface-variant py-2 z-40">
+              <a href="../publish-a-ride/PublishARide.html" class="flex items-center gap-2.5 px-4 py-2.5 text-body-md hover:bg-light-surface-container-low" data-design-text-token="body-md">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">add_circle</span>
+                <span>Publish a ride</span>
+              </a>
+              <a href="../help-and-safety/HelpAndSafety.html" class="flex items-center gap-2.5 px-4 py-2.5 text-body-md hover:bg-light-surface-container-low" data-design-text-token="body-md">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">shield</span>
+                <span>Help &amp; safety</span>
+              </a>
+              <a href="../user-account/UserAccount.html" class="flex items-center gap-2.5 px-4 py-2.5 text-body-md hover:bg-light-surface-container-low" data-design-text-token="body-md">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">person</span>
+                <span>My account</span>
+              </a>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="hidden sm:flex items-center gap-3">
+          <div class="relative">
+            <label for="lang-select" class="sr-only">Language</label>
+            <select id="lang-select" class="rounded-full bg-light-inverse-surface/60 border border-light-inverse-on-surface/25 text-light-inverse-on-surface text-label-md pl-3 pr-8 py-1.5 focus:outline-none focus:ring-2 focus:ring-light-inverse-primary">
+              <option value="en" class="text-light-on-surface bg-light-surface">EN</option>
+              <option value="es" class="text-light-on-surface bg-light-surface">ES</option>
+              <option value="fr" class="text-light-on-surface bg-light-surface">FR</option>
+            </select>
+          </div>
+          <a href="../login/LogIn.html" class="rounded-full border border-light-inverse-on-surface/35 px-4 py-2 text-label-md text-light-inverse-on-surface hover:bg-light-inverse-on-surface/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary transition-colors duration-state-change" data-design-text-token="label-md">Log in</a>
+          <a href="../signup/SignUp.html" class="rounded-full bg-light-primary-container text-light-on-primary-container px-5 py-2 text-label-md hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-inverse-primary transition-colors duration-state-change" data-design-text-token="label-md">Sign up</a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-inverse-on-surface/30 text-light-inverse-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </header>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu" hidden class="lg:hidden relative z-30 mx-gutter-md mb-4 rounded-lg bg-light-surface text-light-on-surface p-4 shadow-xl border border-light-surface-variant">
+        <nav aria-label="Mobile" class="flex flex-col gap-2">
+          <a href="../home/Home.html" class="px-3 py-2 rounded-md bg-light-surface-container-low text-light-primary text-label-lg" data-design-text-token="label-lg">Home</a>
+          <a href="../find-a-ride/FindARide.html" class="px-3 py-2 rounded-md text-label-lg hover:bg-light-surface-container-low" data-design-text-token="label-lg">Carpool</a>
+          <a href="../bus-travel/BusTravel.html" class="px-3 py-2 rounded-md text-label-lg hover:bg-light-surface-container-low" data-design-text-token="label-lg">Bus</a>
+          <a href="../publish-a-ride/PublishARide.html" class="px-3 py-2 rounded-md text-label-lg hover:bg-light-surface-container-low" data-design-text-token="label-lg">Publish a ride</a>
+          <a href="../about/About.html" class="px-3 py-2 rounded-md text-label-lg hover:bg-light-surface-container-low" data-design-text-token="label-lg">About</a>
+          <a href="../help-and-safety/HelpAndSafety.html" class="px-3 py-2 rounded-md text-label-lg hover:bg-light-surface-container-low" data-design-text-token="label-lg">Help &amp; safety</a>
+          <a href="../user-account/UserAccount.html" class="px-3 py-2 rounded-md text-label-lg hover:bg-light-surface-container-low" data-design-text-token="label-lg">My account</a>
+          <div class="pt-2 border-t border-light-surface-variant flex items-center gap-3">
+            <a href="../login/LogIn.html" class="flex-1 text-center rounded-full border border-light-outline-variant py-2 text-label-md text-light-secondary" data-design-text-token="label-md">Log in</a>
+            <a href="../signup/SignUp.html" class="flex-1 text-center rounded-full bg-light-primary-container py-2 text-label-md text-light-on-primary-container" data-design-text-token="label-md">Sign up</a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Hero Headline -->
+      <div class="relative z-20 w-full max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin pt-6 pb-8 text-center">
+        <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-inverse-on-surface uppercase tracking-tight text-balance max-w-3xl mx-auto" data-design-text-token="display-lg">
+          Ride smarter. <span class="text-accent-orange">Save together.</span>
+        </h1>
+      </div>
+
+      <!-- Compact Floating Ride Search Panel -->
+      <div class="relative z-20 w-full max-w-[1120px] mx-auto px-gutter-md sm:px-page-margin pb-10">
+        <form action="../find-a-ride/FindARide.html" method="get" class="bg-light-surface text-light-on-surface rounded-xl shadow-2xl p-4 sm:p-5 border border-light-surface-variant">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+            <!-- Departure -->
+            <div class="lg:col-span-3 flex flex-col gap-1">
+              <label for="search-from" class="text-label-md text-light-secondary" data-design-text-token="label-md">Departure</label>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-light-primary text-[18px] pointer-events-none" aria-hidden="true">trip_origin</span>
+                <input id="search-from" name="from" type="text" value="San Francisco, CA" placeholder="City, airport, or station" required class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low/50 pl-9 pr-3 py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+              </div>
+            </div>
+
+            <!-- Destination -->
+            <div class="lg:col-span-3 flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <label for="search-to" class="text-label-md text-light-secondary" data-design-text-token="label-md">Destination</label>
+                <label class="inline-flex items-center gap-1.5 text-label-sm text-light-on-surface-variant cursor-pointer">
+                  <input id="return-toggle" type="checkbox" checked class="rounded border-light-outline-variant text-light-primary-container focus:ring-light-primary">
+                  <span data-design-text-token="label-sm">Return trip</span>
+                </label>
+              </div>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-light-primary text-[18px] pointer-events-none" aria-hidden="true">location_on</span>
+                <input id="search-to" name="to" type="text" value="Los Angeles, CA" placeholder="City, airport, or station" required class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low/50 pl-9 pr-3 py-2.5 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+              </div>
+            </div>
+
+            <!-- Travel Date -->
+            <div class="lg:col-span-2 flex flex-col gap-1">
+              <label for="search-date" class="text-label-md text-light-secondary" data-design-text-token="label-md">Travel date</label>
+              <input id="search-date" name="date" type="date" value="2026-12-14" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low/50 px-3 py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none tabular-nums">
+            </div>
+
+            <!-- Return Date -->
+            <div id="return-date-wrap" class="lg:col-span-2 flex flex-col gap-1">
+              <label for="search-return" class="text-label-md text-light-secondary" data-design-text-token="label-md">Return date</label>
+              <input id="search-return" name="returnDate" type="date" value="2026-12-18" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low/50 px-3 py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none tabular-nums">
+            </div>
+
+            <!-- Passengers + Search -->
+            <div class="lg:col-span-2 flex items-end gap-2">
+              <div class="flex-1 flex flex-col gap-1">
+                <label for="search-seats" class="text-label-md text-light-secondary" data-design-text-token="label-md">Passengers</label>
+                <select id="search-seats" name="seats" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low/50 px-3 py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none tabular-nums">
+                  <option value="1">1 seat</option>
+                  <option value="2" selected>2 seats</option>
+                  <option value="3">3 seats</option>
+                  <option value="4">4 seats</option>
+                </select>
+              </div>
+              <!-- COMPONENT: button-with-icon -->
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-light-primary-container text-light-on-primary-container px-5 py-2.5 text-label-lg shadow-sm hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+                <span data-design-text-token="label-lg">Search</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick mode row -->
+          <div class="mt-3 pt-3 border-t border-light-surface-variant flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Travel mode:</span>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-light-secondary text-light-on-secondary px-3 py-1 text-label-md" data-design-text-token="label-md">Carpool</span>
+              <a href="../bus-travel/BusTravel.html" class="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant px-3 py-1 text-label-md hover:bg-light-surface-container transition-colors duration-state-change" data-design-text-token="label-md">Bus</a>
+            </div>
+            <a href="../publish-a-ride/PublishARide.html" class="inline-flex items-center gap-1.5 text-label-md text-light-primary hover:underline" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+              <span>Driving this route? Publish a ride</span>
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <main class="flex-1">
+    <!-- How It Works -->
+    <section class="py-section bg-light-surface">
+      <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-secondary mb-3 text-balance" data-design-text-token="headline-lg">
+            How It <span class="text-accent-orange-dark">Works</span>
+          </h2>
+          <p class="text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Drivers post their trips, passengers reserve open seats, and everyone shares the fuel and toll costs along the way.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+          <div class="flex flex-col items-center text-center gap-3 p-6 rounded-lg bg-light-surface-container-low border border-light-surface-variant h-full">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-tertiary-container text-accent-orange-dark">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">search</span>
+            </span>
+            <h3 class="font-headline text-headline-sm text-light-secondary" data-design-text-token="headline-sm">1. Search your route</h3>
+            <p class="text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Enter your departure city, destination, and travel date to compare verified carpools and express buses.</p>
+          </div>
+
+          <div class="flex flex-col items-center text-center gap-3 p-6 rounded-lg bg-light-surface-container-low border border-light-surface-variant h-full">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-tertiary-container text-accent-orange-dark">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">verified_user</span>
+            </span>
+            <h3 class="font-headline text-headline-sm text-light-secondary" data-design-text-token="headline-sm">2. Book with confidence</h3>
+            <p class="text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Check driver profiles, ID badges, vehicle details, and recent passenger reviews before reserving your seat.</p>
+          </div>
+
+          <div class="flex flex-col items-center text-center gap-3 p-6 rounded-lg bg-light-surface-container-low border border-light-surface-variant h-full">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-tertiary-container text-accent-orange-dark">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">commute</span>
+            </span>
+            <h3 class="font-headline text-headline-sm text-light-secondary" data-design-text-token="headline-sm">3. Meet and ride together</h3>
+            <p class="text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Meet at the agreed pickup point, track your trip live, and split travel costs automatically at arrival.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="py-section bg-light-surface-container-low">
+      <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-secondary text-balance" data-design-text-token="headline-lg">
+              Built for <span class="text-light-primary">everyday intercity travel</span>
+            </h2>
+            <p class="text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Whether you are commuting between cities or heading out for the weekend, BlueRoute keeps fares fair and every seat accountable.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="../find-a-ride/FindARide.html" class="inline-flex items-center justify-center rounded-full bg-light-primary-container text-light-on-primary-container px-6 py-3 text-label-lg hover:bg-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Browse open rides</a>
+              <a href="../about/About.html" class="inline-flex items-center justify-center rounded-full bg-light-surface text-light-primary border border-light-outline-variant px-6 py-3 text-label-lg hover:bg-light-surface-container transition-colors duration-state-change" data-design-text-token="label-lg">Learn about us</a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5 items-stretch">
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface rounded-lg p-6 shadow-md border border-light-surface-variant flex flex-col gap-3 h-full">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container text-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">savings</span>
+              </span>
+              <h3 class="font-headline text-title-md text-light-secondary" data-design-text-token="title-md">Affordable rides</h3>
+              <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Save up to 60% compared to last-minute rail or air tickets with transparent per-seat pricing.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface rounded-lg p-6 shadow-md border border-light-surface-variant flex flex-col gap-3 h-full">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container text-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+              </span>
+              <h3 class="font-headline text-title-md text-light-secondary" data-design-text-token="title-md">Trusted travelers</h3>
+              <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Government ID verification, confirmed phone numbers, and two-way ratings after every trip.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface rounded-lg p-6 shadow-md border border-light-surface-variant flex flex-col gap-3 h-full">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container text-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+              </span>
+              <h3 class="font-headline text-title-md text-light-secondary" data-design-text-token="title-md">Easy booking</h3>
+              <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Reserve in under two minutes with instant confirmation, digital tickets, and free 24h cancellation.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Destinations & Featured Rides -->
+    <section class="py-section bg-light-surface">
+      <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin flex flex-col gap-12">
+        <!-- Popular Routes -->
+        <div>
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-secondary" data-design-text-token="headline-lg">
+                Your <span class="text-accent-orange-dark">Next Ride</span> — popular corridors
+              </h2>
+              <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Daily departures with verified drivers and express coaches.</p>
+            </div>
+            <a href="../find-a-ride/FindARide.html" class="text-label-lg text-light-primary hover:underline inline-flex items-center gap-1" data-design-text-token="label-lg">
+              <span>See all routes</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+            <!-- COMPONENT: card-interactive -->
+            <a href="../find-a-ride/FindARide.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-light-surface rounded-lg p-5 shadow-sm border border-light-surface-variant hover:border-light-primary-container hover:shadow-md transition-colors duration-state-change flex items-center justify-between gap-4 h-full">
+              <div>
+                <h3 class="font-headline text-title-md text-light-secondary group-hover:text-light-primary" data-design-text-token="title-md">San Francisco → Los Angeles</h3>
+                <p class="text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">From $34 · 36 daily rides</p>
+              </div>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+              </span>
+            </a>
+
+            <a href="../find-a-ride/FindARide.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-light-surface rounded-lg p-5 shadow-sm border border-light-surface-variant hover:border-light-primary-container hover:shadow-md transition-colors duration-state-change flex items-center justify-between gap-4 h-full">
+              <div>
+                <h3 class="font-headline text-title-md text-light-secondary group-hover:text-light-primary" data-design-text-token="title-md">Boston → New York</h3>
+                <p class="text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">From $26 · 48 daily rides</p>
+              </div>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+              </span>
+            </a>
+
+            <a href="../find-a-ride/FindARide.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-light-surface rounded-lg p-5 shadow-sm border border-light-surface-variant hover:border-light-primary-container hover:shadow-md transition-colors duration-state-change flex items-center justify-between gap-4 h-full">
+              <div>
+                <h3 class="font-headline text-title-md text-light-secondary group-hover:text-light-primary" data-design-text-token="title-md">Seattle → Portland</h3>
+                <p class="text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">From $19 · 29 daily rides</p>
+              </div>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Featured Rides -->
+        <div>
+          <h2 class="font-headline text-headline-md text-light-secondary mb-6" data-design-text-token="headline-md">Featured rides departing soon</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface rounded-lg p-6 shadow-md border border-light-surface-variant flex flex-col justify-between gap-4 h-full">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="font-headline text-headline-sm text-light-secondary" data-design-text-token="headline-sm">SF → Sacramento</h3>
+                    <p class="text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Mon, Dec 14 · 08:30 AM – 10:15 AM</p>
+                  </div>
+                  <span class="font-mono text-headline-sm text-light-primary tabular-nums" data-design-text-token="headline-sm">$18</span>
+                </div>
+                <div class="flex items-center gap-3 pt-1">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2LV3n0CvK9TzHIyPR5ks34hF7Br1dQb-yFaJo4ZQ2Ay7gIS4d1kEqRCZsyyDH3WfJXuvH_4iHkuZVn0FEOg-wk8DHdpl6OsU57Z8JM_RO1CQY_n8CEiqo5jOM_GfvuvnZaRKM6mUBQIGzRbZHb--ExfHA5RVt55sQxaGkUjCtZdecOBYE-xExVJWySswaYB_huCxC2yISGeKGmDdrtOWcbz6dYQNPLd0q-M_Fk5Fb1QRxwvAXWw" alt="Elena M." class="w-10 h-10 rounded-full object-cover">
+                  <div>
+                    <p class="text-label-md text-light-secondary" data-design-text-token="label-md">Elena M. · <span class="text-accent-orange-dark tabular-nums">4.9 ★</span></p>
+                    <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">2024 Honda Accord Hybrid</p>
+                  </div>
+                </div>
+              </div>
+              <footer class="pt-3 border-t border-light-surface-variant flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-success text-label-sm" data-design-text-token="label-sm">3 seats left</span>
+                <a href="../ride-details/RideDetails.html" class="rounded-full bg-light-primary-container text-light-on-primary-container px-4 py-2 text-label-md hover:bg-light-primary transition-colors duration-state-change" data-design-text-token="label-md">View ride</a>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface rounded-lg p-6 shadow-md border border-light-surface-variant flex flex-col justify-between gap-4 h-full">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="font-headline text-headline-sm text-light-secondary" data-design-text-token="headline-sm">SF → Los Angeles</h3>
+                    <p class="text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Mon, Dec 14 · 09:15 AM – 03:20 PM</p>
+                  </div>
+                  <span class="font-mono text-headline-sm text-light-primary tabular-nums" data-design-text-token="headline-sm">$36</span>
+                </div>
+                <div class="flex items-center gap-3 pt-1">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsvdkVMdjnJ9JjBIg15oOlVmhtzoZKZ-464wDT6OQoK-1ieBpGrnRyns2YPVkqUXtjKszT4Uu_iJ2J0QH6m0zSmp9cwrnNl1-w1PGDDroPTssnOhQU_ZXhZbGciftiCkIMWV19waaBhx54EintybGo51KVZ8sEg4Gh8EXPafFDSJNvq1uTo1UkoVqunhPnL0Xtk8F-67tL7p5Ald8OZGRY8kdd4aSjdUARYgHxGzMLDOHu1unJEc8" alt="Marcus T." class="w-10 h-10 rounded-full object-cover">
+                  <div>
+                    <p class="text-label-md text-light-secondary" data-design-text-token="label-md">Marcus T. · <span class="text-accent-orange-dark tabular-nums">4.8 ★</span></p>
+                    <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">2023 Volkswagen ID.4</p>
+                  </div>
+                </div>
+              </div>
+              <footer class="pt-3 border-t border-light-surface-variant flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-success text-label-sm" data-design-text-token="label-sm">2 seats left</span>
+                <a href="../ride-details/RideDetails.html" class="rounded-full bg-light-primary-container text-light-on-primary-container px-4 py-2 text-label-md hover:bg-light-primary transition-colors duration-state-change" data-design-text-token="label-md">View ride</a>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface rounded-lg p-6 shadow-md border border-light-surface-variant flex flex-col justify-between gap-4 h-full">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="font-headline text-headline-sm text-light-secondary" data-design-text-token="headline-sm">Oakland → San Jose</h3>
+                    <p class="text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Mon, Dec 14 · 05:45 PM – 06:40 PM</p>
+                  </div>
+                  <span class="font-mono text-headline-sm text-light-primary tabular-nums" data-design-text-token="headline-sm">$12</span>
+                </div>
+                <div class="flex items-center gap-3 pt-1">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBi6tHF8_J6ogbZTv6itX0MSICiQaGKKC7mrmNRx8KPp1lhao7cR7oJ5Yca8HIB1iYSS_WFJRkLreJPRG8zPtm-sIAVMbMsvxf4tvfccvQI_6tGNzY_auKRA7kivCSNjGcA4XgNsUpNbDqpOWv1WAfoMsJe5hDx0ECEbSBZ7fX4bcfsFnMdGn3pJ2CbnSh0ny3DFwo4eSEj9uSTOPGRNtOMLZ11KNXovRoYjj1BU8r8DDqodW8i" alt="Priya K." class="w-10 h-10 rounded-full object-cover">
+                  <div>
+                    <p class="text-label-md text-light-secondary" data-design-text-token="label-md">Priya K. · <span class="text-accent-orange-dark tabular-nums">5.0 ★</span></p>
+                    <p class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">2024 Toyota Camry</p>
+                  </div>
+                </div>
+              </div>
+              <footer class="pt-3 border-t border-light-surface-variant flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-warning text-label-sm" data-design-text-token="label-sm">1 seat left</span>
+                <a href="../ride-details/RideDetails.html" class="rounded-full bg-light-primary-container text-light-on-primary-container px-4 py-2 text-label-md hover:bg-light-primary transition-colors duration-state-change" data-design-text-token="label-md">View ride</a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safety Information Band -->
+    <section class="py-section bg-light-surface-container-low">
+      <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin">
+        <div class="bg-light-surface rounded-xl p-6 sm:p-10 shadow-md border border-light-surface-variant grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-secondary text-balance" data-design-text-token="headline-lg">
+              <span class="text-accent-orange-dark">Help us</span> keep every journey safe and transparent
+            </h2>
+            <p class="text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              All payments stay protected inside BlueRoute until your ride is completed. Share your live trip status with family and reach our 24/7 safety team in one tap.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="../help-and-safety/HelpAndSafety.html" class="inline-flex items-center justify-center rounded-full bg-light-primary-container text-light-on-primary-container px-6 py-3 text-label-lg hover:bg-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Explore safety standards</a>
+            </div>
+          </div>
+          <div class="lg:col-span-6">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-fbddTHdKbN4qUJ7Z6_aRzGx_UmydHLujiMh8vXa8WHCqogtlKpTcEGmLupUvHIOHKauSnrOSforSopqmzwcq0-G7y_NX3h0bYqXgYVOEQ78gByI6kWAc5CI5qTMY5qdSMUktjBEH00odpKfWRUPd5M95BYgmxvBYXnhZpohXApj1V4MkjzvS-_m_tF4jz2Et0PRWW0o5kGTbvBVY4EfZmzXHVaqquwda8esSKjyrFOKeQOM1xA" alt="Modern ocean-blue sedan in crisp studio lighting" class="w-full h-64 sm:h-72 object-cover rounded-lg">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-section bg-light-surface">
+      <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin">
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-secondary text-center mb-10" data-design-text-token="headline-lg">Trusted by daily commuters &amp; weekend travelers</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <blockquote class="bg-light-surface-container-low rounded-lg p-6 border border-light-surface-variant flex flex-col justify-between gap-4 h-full">
+            <p class="text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">“I take the Friday evening carpool from Boston to New York twice a month. It cuts my travel cost in half and the drivers are always punctual.”</p>
+            <footer class="text-label-md text-light-secondary" data-design-text-token="label-md">Hannah R. · 24 trips completed</footer>
+          </blockquote>
+          <blockquote class="bg-light-surface-container-low rounded-lg p-6 border border-light-surface-variant flex flex-col justify-between gap-4 h-full">
+            <p class="text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">“Publishing my weekly commute between San Jose and Sacramento pays for my charging and bridge tolls without any awkward cash handling.”</p>
+            <footer class="text-label-md text-light-secondary" data-design-text-token="label-md">David L. · Verified driver</footer>
+          </blockquote>
+          <blockquote class="bg-light-surface-container-low rounded-lg p-6 border border-light-surface-variant flex flex-col justify-between gap-4 h-full">
+            <p class="text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">“When my train was canceled, I booked a BlueRoute express bus in thirty seconds. Clear pickup instructions and plenty of legroom.”</p>
+            <footer class="text-label-md text-light-secondary" data-design-text-token="label-md">Maya S. · Bus &amp; carpool rider</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="bg-light-secondary text-light-inverse-on-surface pt-14 pb-8 mt-auto">
+    <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-page-margin">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-light-inverse-on-surface/15">
+        <div class="flex flex-col gap-3">
+          <div class="inline-flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">directions_car</span>
+            </span>
+            <span class="font-headline text-headline-sm" data-design-text-token="headline-sm">BlueRoute</span>
+          </div>
+          <p class="text-body-sm text-light-inverse-on-surface/75 max-w-xs" data-design-text-token="body-sm">Safe, affordable carpooling and intercity bus travel across North America.</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="text-label-lg text-light-inverse-on-surface mb-1" data-design-text-token="label-lg">Travel</h3>
+          <a href="../find-a-ride/FindARide.html" class="text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Find a carpool</a>
+          <a href="../bus-travel/BusTravel.html" class="text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Express bus routes</a>
+          <a href="../publish-a-ride/PublishARide.html" class="text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Publish a ride</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="text-label-lg text-light-inverse-on-surface mb-1" data-design-text-token="label-lg">Company</h3>
+          <a href="../about/About.html" class="text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">About BlueRoute</a>
+          <a href="../help-and-safety/HelpAndSafety.html" class="text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Trust &amp; safety</a>
+          <a href="../user-account/UserAccount.html" class="text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Your account</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <h3 class="text-label-lg text-light-inverse-on-surface mb-1" data-design-text-token="label-lg">Support</h3>
+          <a href="../help-and-safety/HelpAndSafety.html" class="text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Help center &amp; FAQ</a>
+          <a href="../help-and-safety/HelpAndSafety.html" class="text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">24/7 emergency line</a>
+          <a href="../login/LogIn.html" class="text-body-sm text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface" data-design-text-token="body-sm">Log in / Sign up</a>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-wrap items-center justify-between gap-4 text-body-sm text-light-inverse-on-surface/65">
+        <p data-design-text-token="body-sm">© 2026 BlueRoute Mobility Inc. All rights reserved.</p>
+        <p data-design-text-token="body-sm">Verified ID · Protected Payments · 24/7 Support</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const moreBtn = document.getElementById('more-menu-btn');
+      const moreMenu = document.getElementById('more-menu');
+      if (moreBtn && moreMenu) {
+        moreBtn.addEventListener('click', function () {
+          const open = !moreMenu.hasAttribute('hidden');
+          if (open) { moreMenu.setAttribute('hidden', ''); moreBtn.setAttribute('aria-expanded', 'false'); }
+          else { moreMenu.removeAttribute('hidden'); moreBtn.setAttribute('aria-expanded', 'true'); }
+        });
+      }
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', function () {
+          const open = !mobileMenu.hasAttribute('hidden');
+          if (open) { mobileMenu.setAttribute('hidden', ''); mobileBtn.setAttribute('aria-expanded', 'false'); }
+          else { mobileMenu.removeAttribute('hidden'); mobileBtn.setAttribute('aria-expanded', 'true'); }
+        });
+      }
+      const returnToggle = document.getElementById('return-toggle');
+      const returnWrap = document.getElementById('return-date-wrap');
+      const returnInput = document.getElementById('search-return');
+      if (returnToggle && returnWrap && returnInput) {
+        returnToggle.addEventListener('change', function () {
+          returnInput.disabled = !returnToggle.checked;
+          returnWrap.style.opacity = returnToggle.checked ? '1' : '0.45';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

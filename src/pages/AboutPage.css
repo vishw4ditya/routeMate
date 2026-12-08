@@ -1,0 +1,163 @@
+.about-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .about-hero-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.about-hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-hero__title {
+  font-family: var(--font-headline);
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 700;
+  color: var(--color-secondary);
+}
+
+@media (min-width: 768px) {
+  .about-hero__title {
+    font-size: 52px;
+    line-height: 58px;
+    letter-spacing: -0.75px;
+  }
+}
+
+.about-hero__lead {
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--color-on-surface-variant);
+}
+
+.about-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.about-hero__img {
+  width: 100%;
+  height: 288px;
+  object-fit: cover;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 640px) {
+  .about-hero__img {
+    height: 320px;
+  }
+}
+
+.about-trust__header {
+  max-width: 680px;
+  margin-bottom: 40px;
+}
+
+.about-trust__title {
+  font-family: var(--font-headline);
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 700;
+  color: var(--color-secondary);
+  margin-bottom: 12px;
+}
+
+@media (min-width: 768px) {
+  .about-trust__title {
+    font-size: 36px;
+    line-height: 44px;
+    letter-spacing: -0.5px;
+  }
+}
+
+.about-trust__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .about-trust__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.about-trust-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+.about-trust-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-secondary-container);
+  color: var(--color-primary);
+}
+
+.about-trust-card__title {
+  font-family: var(--font-headline);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.about-trust-card__desc {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-on-surface-variant);
+}
+
+.about-cta-band {
+  padding-block: 56px;
+  background-color: var(--color-hero-navy);
+  color: var(--color-inverse-on-surface);
+}
+
+.about-cta-band__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .about-cta-band__inner {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.about-cta-band__title {
+  font-family: var(--font-headline);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.about-cta-band__desc {
+  font-size: 17px;
+  line-height: 26px;
+  color: rgba(255, 255, 255, 0.8);
+}
